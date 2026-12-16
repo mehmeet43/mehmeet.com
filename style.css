@@ -356,6 +356,61 @@ h3 {
     color: var(--tertiary);
 }
 
+/* --------------------------------------------------
+   Product lifecycle status (homepage cards)
+-------------------------------------------------- */
+
+.status.available {
+    background: var(--surface);
+
+    color: var(--text);
+}
+
+.status.coming-soon,
+.status.in-development,
+.status.in-review,
+.status.new-version-coming,
+.status.planned {
+    color: var(--tertiary);
+}
+
+/* Per-platform availability indicator (used inside
+   .meta when platforms ship independently, e.g.
+   iOS <span class="platform-tag">Available</span>) */
+.platform-tag {
+    color: var(--tertiary);
+
+    font-size: 12px;
+}
+
+/* --------------------------------------------------
+   Product history dates (homepage cards)
+-------------------------------------------------- */
+
+.product-updated {
+    grid-column: 3;
+
+    grid-row: 1;
+
+    justify-self: end;
+
+    flex-shrink: 0;
+
+    color: var(--tertiary);
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+.product-released {
+    color: var(--tertiary);
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
 
 /* --------------------------------------------------
    App metadata
@@ -670,7 +725,8 @@ a.external::after {
     }
 
     .item > .year,
-    .item > .status {
+    .item > .status,
+    .item > .product-updated {
         grid-column: 2;
         grid-row: 1;
 
@@ -818,4 +874,71 @@ a.external::after {
     color: var(--tertiary) !important;
 
     font-size: 12px;
+}
+
+/* --------------------------------------------------
+   Guides / articles
+-------------------------------------------------- */
+
+.article-meta {
+    margin: 6px 0 18px;
+
+    color: var(--secondary);
+
+    font-size: 13px;
+}
+
+.article-meta time {
+    color: var(--tertiary);
+}
+
+.article-toc {
+    margin: 22px 0;
+
+    padding: 16px;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    background: var(--surface);
+
+    font-size: 13px;
+}
+
+.article-toc h2 {
+    margin: 0 0 10px;
+
+    font-size: 13px;
+
+    letter-spacing: 0.06em;
+}
+
+.article-toc ul {
+    margin: 0;
+
+    padding: 0 0 0 16px;
+
+    list-style: disc;
+}
+
+.article-toc li {
+    margin: 4px 0;
+}
+
+.article-toc a {
+    color: var(--tertiary);
+}
+
+.article-toc a:hover {
+    color: var(--link);
+}
+
+.article-related h2 {
+    margin: 22px 0 10px;
+
+    font-size: 14px;
+}
+
+.article-cta {
+    margin: 22px 0 0;
 }
