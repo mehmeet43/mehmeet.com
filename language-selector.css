@@ -1,0 +1,137 @@
+/* --------------------------------------------------
+   Language Selector — Minimalist design matching mehmeet.com
+   Positioned at upper-right of main content container.
+   -------------------------------------------------- */
+
+.language-selector {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-block;
+    margin: 0;
+}
+
+.container {
+    position: relative;
+}
+
+.lang-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    background: none;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    padding: 4px 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+
+    border-radius: 6px;
+    transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.lang-trigger:hover {
+    background: var(--surface);
+    border-color: var(--link);
+    opacity: 1;
+}
+
+.lang-trigger:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+}
+
+.lang-globe-svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.lang-code {
+    letter-spacing: 0.02em;
+    min-width: 24px;
+    text-align: center;
+}
+
+.lang-current {
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+.lang-list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+
+    margin: 0;
+    padding: 6px 0;
+
+    list-style: none;
+
+    background: var(--background);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    min-width: 140px;
+    z-index: 50;
+}
+
+.lang-list[hidden] {
+    display: none;
+}
+
+.lang-item {
+    display: block;
+    padding: 6px 14px;
+
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+
+    transition: background-color 120ms ease;
+}
+
+.lang-item:hover {
+    background: var(--surface);
+}
+
+.lang-item:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+    background: var(--surface);
+}
+
+.lang-item.lang-current {
+    font-weight: 700;
+    color: var(--link);
+    background: var(--surface);
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .language-selector {
+        position: static;
+        display: block;
+        text-align: right;
+        margin: 0 0 12px 0;
+    }
+
+    .container {
+        position: static;
+    }
+
+    .lang-trigger {
+        font-size: 12px;
+        padding: 3px 6px;
+    }
+
+    .lang-code {
+        display: none;
+    }
+}

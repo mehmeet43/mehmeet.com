@@ -4,21 +4,6 @@
         <loc>https://mehmeet.com/</loc>
     </url>
     <url>
-        <loc>https://mehmeet.com/support/</loc>
-    </url>
-    <url>
-        <loc>https://mehmeet.com/privacy/</loc>
-    </url>
-    <url>
-        <loc>https://mehmeet.com/privacy/luckynumbers/</loc>
-    </url>
-    <url>
-        <loc>https://mehmeet.com/privacy/chala/</loc>
-    </url>
-    <url>
-        <loc>https://mehmeet.com/apps/pick-your-lucky-numbers/</loc>
-    </url>
-    <url>
         <loc>https://mehmeet.com/apps/chala-water-tracker/</loc>
     </url>
     <url>
@@ -40,6 +25,9 @@
         <loc>https://mehmeet.com/apps/match-zero/</loc>
     </url>
     <url>
+        <loc>https://mehmeet.com/apps/pick-your-lucky-numbers/</loc>
+    </url>
+    <url>
         <loc>https://mehmeet.com/apps/pixtweak/</loc>
     </url>
     <url>
@@ -47,5 +35,23 @@
     </url>
     <url>
         <loc>https://mehmeet.com/apps/radio-ny/</loc>
+    </url>
+    <url>
+        <loc>https://mehmeet.com/hu/</loc>
+    </url>
+    <url>
+        <loc>https://mehmeet.com/privacy/</loc>
+    </url>
+    <url>
+        <loc>https://mehmeet.com/privacy/chala/</loc>
+    </url>
+    <url>
+        <loc>https://mehmeet.com/privacy/luckynumbers/</loc>
+    </url>
+    <url>
+        <loc>https://mehmeet.com/support/</loc>
+    </url>
+    <url>
+        <loc>https://mehmeet.com/tr/</loc>
     </url>
 </urlset>
