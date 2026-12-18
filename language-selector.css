@@ -80,6 +80,8 @@
 
     min-width: 140px;
     z-index: 50;
+    max-height: 80vh;
+    overflow-y: auto;
 }
 
 .lang-list[hidden] {
@@ -116,7 +118,7 @@
 /* Mobile adjustments */
 @media (max-width: 600px) {
     .language-selector {
-        position: static;
+        position: relative;
         display: block;
         text-align: right;
         margin: 0 0 12px 0;
