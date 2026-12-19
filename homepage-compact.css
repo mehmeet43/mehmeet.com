@@ -1,0 +1,470 @@
+/* --------------------------------------------------
+   Homepage Compact Design Preview — M6.5.9.3
+   Isolated stylesheet: overrides layout/spacing only.
+   Typography, colors, and visual identity come from
+   the shared baseline style.css (linked first).
+   -------------------------------------------------- */
+
+/* ---- Compact product row (replaces baseline grid) ---- */
+
+.item--compact {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 12px 0;
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+}
+
+.item--compact:last-child {
+    border-bottom: none;
+}
+
+/* Two-column grid: content (col 1) | actions (col 2).
+   Actions sit in row 1, vertically aligned with the product title.
+   Layout is explicit grid placement — no absolute positioning. */
+
+.item--compact .item-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 132px;
+    grid-template-rows: auto;
+    gap: 0 16px;
+    align-items: start;
+}
+
+.item--compact .item-main {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+}
+
+/* Action group: explicit 3-column grid so Details | Apple | Android
+   always occupy the same columns across rows. Unused columns stay
+   empty (no interactive placeholders). Right-aligned as a group. */
+
+.item--compact .item-actions {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    grid-template-rows: 44px;
+    grid-auto-flow: row;
+    align-items: start;
+    justify-content: end;
+    gap: 0;
+}
+
+/* Explicit slot placement keeps Details | Apple | Android columns
+   consistent when an unsupported platform leaves a slot empty. */
+
+.item--compact .item-actions .action--details {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.item--compact .item-actions .action--app-store {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.item--compact .item-actions .action--google-play {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.item--compact .item-actions .action--pending {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+/* Icon + content inside the product detail anchor (unchanged link semantics) */
+
+.item--compact .item-link {
+    display: flex;
+    gap: 14px;
+    flex-direction: row;
+    align-items: flex-start;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+}
+
+.item--compact .app-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 10px;
+    flex: 0 0 44px;
+    margin-top: 1px;
+    object-fit: cover;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.item--compact .app-content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.item--compact .item-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.item--compact h3 {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+.item--compact p {
+    max-width: 520px;
+    margin: 6px 0 8px;
+    color: var(--secondary);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* Platform info -> release/update gap tightened */
+
+.item--compact .meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--tertiary);
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+/* Combined release + update metadata line */
+
+.item--compact .product-meta-line {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px 10px;
+    flex-wrap: wrap;
+    color: var(--tertiary);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.item--compact .product-meta-line span {
+    white-space: nowrap;
+}
+
+.item--compact .product-meta-line .sep {
+    color: var(--tertiary);
+}
+
+/* Pending status lives on its own wrapping metadata line (no overlap) */
+
+.item--compact .product-status {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: var(--tertiary);
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 4px;
+}
+
+.item--compact .product-status .product-status-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    opacity: 0.55;
+}
+
+.item--compact .product-status .product-status-text {
+    white-space: normal;
+}
+
+/* ---- Compact action icons ---- */
+
+.action {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    text-decoration: none;
+    color: var(--text);
+    transition: background-color 120ms ease, opacity 120ms ease;
+    cursor: pointer;
+}
+
+.action:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+}
+
+.action:hover {
+    background: var(--surface);
+    opacity: 1;
+}
+
+.action:active {
+    opacity: 0.8;
+}
+
+/* Icon sizing only — fill/stroke are governed by each SVG's own
+   attributes so outline icons (Details) stay unfilled. */
+
+.action .action-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+.action--details { color: var(--text); }
+.action--app-store { color: var(--text); }
+.action--google-play { color: var(--text); }
+
+/* Pending / non-clickable store actions: muted gray icon, no box or border */
+
+.action--pending {
+    cursor: default;
+    color: var(--tertiary);
+    background: none;
+    border: 0;
+}
+
+.action--pending:hover {
+    background: none;
+    opacity: 1;
+}
+
+.action--pending .action-icon {
+    opacity: 0.65;
+}
+
+/* ---- Tooltips: clear on mouse hover and keyboard focus ---- */
+
+.action[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    z-index: 40;
+    width: max-content;
+    max-width: 260px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--background);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+    white-space: normal;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 120ms ease, transform 120ms ease, visibility 120ms ease;
+}
+
+.action[data-tooltip]:hover::after,
+.action[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Language selector globe stays 20px inside the compact preview only. */
+
+.language-selector .lang-globe-svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ---- Spacing refinements (overall homepage) ---- */
+
+.container {
+    padding-top: 64px;   /* was 88px */
+    padding-bottom: 40px; /* was 48px */
+}
+
+.intro {
+    margin-bottom: 56px; /* was 78px */
+}
+
+.intro h1::after {
+    margin: 10px 0 14px;
+}
+
+.intro-text {
+    margin-bottom: 14px;
+    font-size: 16px;
+}
+
+.location {
+    margin-bottom: 6px;
+}
+
+/* Moderate reduction before Upcoming Apps and Experience only */
+
+section:nth-of-type(2) {
+    margin-top: 8px;
+}
+
+section:nth-of-type(3) {
+    margin-top: 8px;
+}
+
+section {
+    margin-bottom: 48px; /* was 56px */
+}
+
+.section-heading {
+    padding-bottom: 8px;
+    gap: 16px;
+}
+
+.section-heading h2 {
+    font-size: 13px;
+}
+
+.links {
+    gap: 6px 14px;
+}
+
+/* ---- Work with me / elsewhere / footer restraint ---- */
+
+.work-row {
+    padding: 16px 0;
+    gap: 16px;
+}
+
+.work-row p {
+    margin: 3px 0 0;
+}
+
+.elsewhere {
+    gap: 8px 20px;
+    padding-top: 14px;
+}
+
+footer {
+    gap: 20px;
+    padding-top: 20px;
+    font-size: 12px;
+}
+
+footer nav {
+    gap: 12px;
+}
+
+/* ---- Mobile: actions move below product content, 44px touch targets ---- */
+
+@media (max-width: 600px) {
+    .item--compact .item-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: 10px;
+    }
+
+    .item--compact .item-main {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .item--compact .item-actions {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: start;
+        justify-content: start;
+        gap: 0;
+    }
+
+    .item--compact .item-link {
+        gap: 12px;
+    }
+
+    .item--compact .app-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 9px;
+        flex: 0 0 40px;
+    }
+
+    /* Keep fonts at desktop size; allow wrapping instead of shrinking. */
+
+    .item--compact h3 {
+        font-size: 15px;
+    }
+
+    .item--compact p {
+        font-size: 15px;
+    }
+
+    .item--compact .product-meta-line {
+        font-size: 13px;
+    }
+
+    /* 44px touch targets on mobile, icons 20px */
+
+    .action {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .action .action-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Mobile aligns tooltips from the left edge of each slot and wraps
+       long pending explanations within the viewport. */
+
+    .action[data-tooltip]::after {
+        left: 0;
+        right: auto;
+        max-width: calc(100vw - 132px);
+    }
+
+    .product-status {
+        font-size: 12px;
+    }
+
+    .container {
+        padding-top: 48px;
+        padding-bottom: 32px;
+    }
+
+    .intro {
+        margin-bottom: 44px;
+    }
+
+    section {
+        margin-bottom: 44px;
+    }
+
+    section:nth-of-type(2),
+    section:nth-of-type(3) {
+        margin-top: 8px;
+    }
+
+    .work-row {
+        padding: 14px 0;
+    }
+}
