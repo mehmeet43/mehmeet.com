@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>How to Remove Location Data from Photos (EXIF, iPhone, Android) | Mehmet Ş. Taşkesen</title>
+
+    <meta
+        name="description"
+        content="Learn where photo location data lives, how to remove it when sharing or from a file, why Google Photos and iPhone Photos differ, and how to verify the result."
+    >
+
+    <link rel="canonical" href="https://mehmeet.com/guides/how-to-remove-location-data-from-photos/">
+
+
+
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+    <meta property="og:title" content="How to Remove Location Data from Photos">
+    <meta property="og:description" content="Learn where photo location data lives, how to remove it when sharing or from a file, why Google Photos and iPhone Photos differ, and how to verify the result.">
+    <meta property="og:url" content="https://mehmeet.com/guides/how-to-remove-location-data-from-photos/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to Remove Location Data from Photos">
+    <meta name="twitter:description" content="Learn where photo location data lives, how to remove it when sharing or from a file, why Google Photos and iPhone Photos differ, and how to verify the result.">
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/guides/article.css">
+    <link rel="stylesheet" href="/guides/product-promo.css">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png">
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to Remove Location Data from Photos",
+      "description": "Learn where photo location data lives, how to remove it when sharing or from a file, why Google Photos and iPhone Photos differ, and how to verify the result.",
+      "author": {
+        "@type": "Person",
+        "name": "Mehmet Ş. Taşkesen"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mehmet Ş. Taşkesen",
+        "url": "https://mehmeet.com/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mehmeet.com/guides/how-to-remove-location-data-from-photos/"
+      },
+      "datePublished": "2026-12-23"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mehmeet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Remove Location Data from Photos",
+          "item": "https://mehmeet.com/guides/how-to-remove-location-data-from-photos/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+
+<body class="editorial-page">
+
+<main class="container legal-page article-page">
+
+    <header class="legal-header">
+
+        <a href="/" class="back-link">← Home</a>
+
+        <a href="/guides/" class="back-link">← Guides &amp; Articles</a>
+
+
+
+        <span class="article-category">Digital Privacy</span>
+
+        <h1>How to Remove Location Data from Photos</h1>
+
+        <p class="article-subtitle">Choose the right removal method for sharing, app-managed locations, and embedded metadata.</p>
+
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-23">2026-12-23</time> · 4 min read</p>
+    </header>
+
+    <nav class="article-toc" aria-label="Table of contents"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#pick-the-right-removal-method">Pick the right removal method</a></li><li class="toc-level-2"><a href="#where-a-photo-s-location-can-live">Where a photo’s location can live</a></li><li class="toc-level-2"><a href="#advanced-workflow-for-a-jpeg-copy">Advanced workflow for a JPEG copy</a></li><li class="toc-level-2"><a href="#how-to-check-that-location-data-is-gone">How to check that location data is gone</a></li><li class="toc-level-2"><a href="#preventing-future-photos-from-recording-location">Preventing future photos from recording location</a></li></ul></nav>
+
+
+
+    <section class="article-content">
+
+        <article>
+
+            <p>To exclude the location that iPhone <strong>Photos</strong> includes when sharing, open the photo, tap <strong>Share &gt; Options</strong>, and turn off <strong>Location</strong>. In Google Photos, you can remove a place that the app estimated or that you entered manually. If the camera recorded the location inside the file and you need to upload or send that file, remove the location from a copy and check the copy before sending it.</p>
+<h2 id="pick-the-right-removal-method">Pick the right removal method</h2>
+<table><tr><th>What you want to change</th><th>What to do</th></tr><tr><td>The copy you share from iPhone Photos</td><td>Turn off <strong>Location</strong> in the share options. Leave <strong>All Photos Data</strong> off if it appears.</td></tr><tr><td>A location displayed in iPhone Photos</td><td>Open the photo and choose <strong>More &gt; Adjust Info &gt; Adjust Location &gt; No Location</strong>. Check any exported file separately.</td></tr><tr><td>An estimated or manually added place in Google Photos</td><td>Open the photo and look for <strong>More &gt; Edit &gt; Remove location</strong>. Google Photos cannot remove a location saved by the camera.</td></tr><tr><td>GPS embedded in a photo file</td><td>Use a metadata editor on a copy, then inspect the file you plan to send.</td></tr><tr><td>A street sign or another clue in the picture</td><td>Crop or cover the detail, or choose a different photo.</td></tr></table>
+<p>For a Google Photos album or link, check whether the share includes locations. Partner sharing can include them. A photo downloaded and attached to an email can still carry its original location even after you change the place shown in Google Photos. <a href="https://support.apple.com/en-us/guide/personal-safety/ips0d7a5df82/web">Apple Personal Safety Guide</a> · <a href="https://support.google.com/photos/answer/6153599?co=GENIE.Platform%3DAndroid&amp;hl=en">Google Photos location help</a></p>
+<p>For steps specific to your phone, see <a href="https://mehmeet.com/guides/how-to-remove-location-data-from-photos-on-iphone/">the iPhone location removal guide</a> and <a href="https://mehmeet.com/guides/how-to-remove-location-data-from-photos-on-android/">the Android location removal guide</a>.</p>
+<h2 id="where-a-photo-s-location-can-live">Where a photo’s location can live</h2>
+<ul>
+<li><strong>Embedded metadata</strong> travels inside the file. GPS coordinates are commonly stored in EXIF, and other metadata formats can store location too.
+</li>
+<li><strong>App-managed location</strong> is the place shown or inferred by a photo library. A map pin in the app alone does not tell you which tags are in the file.
+</li>
+<li><strong>Visible clues</strong> are part of the picture. Removing metadata leaves signs, landmarks, and reflections visible.
+</li>
+</ul>
+<h2 id="advanced-workflow-for-a-jpeg-copy">Advanced workflow for a JPEG copy</h2>
+<p>If the editor offers location-only removal, choose that option when you want to keep other information such as the capture date and camera settings. For a broader cleanup, the ExifTool example below removes most metadata from JPEGs. It preserves the ICC profile when present and restores EXIF color-space tags. It can also remove captions and capture details. <a href="https://exiftool.org/faq.html#Q32">ExifTool FAQ</a></p>
+<ol>
+<li>Put JPEG copies in a separate folder and keep the originals. The <code>-ext jpg</code> filter selects <code>.jpg</code> and <code>.JPG</code> files and skips <code>.jpeg</code> files. Use a format-specific workflow for HEIC or RAW. RAW files can depend on metadata for correct display.
+</li>
+<li>Replace <code>DIR</code> with the folder containing the copies.
+</li>
+</ol>
+<p>Use the <a href="https://exiftool.org/install.html">official ExifTool installation instructions</a>. If a file or folder path contains spaces, put straight double quotes around the entire path, for example <code>&quot;Photo Copies&quot;</code> or <code>&quot;Photo Copies/sample photo.jpg&quot;</code>.</p>
+<pre><code language="text">exiftool -ext jpg -all= --icc_profile:all -tagsfromfile @ -colorspacetags DIR</code></pre>
+<p>ExifTool normally saves the previous file with an <code>_original</code> suffix. Removing EXIF Orientation can change how a photo is displayed. Check the processed copy’s orientation and colors before sharing it. <a href="https://exiftool.org/exiftool_pod.html">ExifTool command reference</a></p>
+<h2 id="how-to-check-that-location-data-is-gone">How to check that location data is gone</h2>
+<p>Check the exact file you will attach or upload. A Photos details screen can show whether the app displays a place. To inspect the file itself, read its tags with ExifTool:</p>
+<pre><code language="text">exiftool -a -G1 -s photo.jpg</code></pre>
+<p>Look for GPS coordinates and other location fields across the groups shown. A blank map or the absence of one GPS tag is only a partial check. Review the image itself for visible clues. <a href="https://exiftool.org/faq.html#Q3">ExifTool FAQ</a></p>
+<h2 id="preventing-future-photos-from-recording-location">Preventing future photos from recording location</h2>
+<p>On iPhone, set the Camera permission to <strong>Never</strong> under <strong>Settings &gt; Privacy &amp; Security &gt; Location Services</strong>. On Android, turn off the location toggle in your Camera app. Examples include <strong>Save location</strong> and <strong>Location tags</strong>, depending on the manufacturer. These settings apply to future captures. If Google Photos is estimating places, it has a separate <strong>Estimate missing locations</strong> setting. Turning that off leaves earlier estimates in place. <a href="https://support.apple.com/en-us/guide/personal-safety/ips0d7a5df82/web">Apple Personal Safety Guide</a> · <a href="https://support.google.com/photos/answer/9921876?hl=en">Google camera settings</a></p>
+
+            <p class="article-disclaimer">Steps were checked against official Apple, Google, and ExifTool documentation on 2026-12-22. Menu labels and available options can vary by OS version, app version, device, and region.</p>
+
+        </article>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+
+<footer>
+    <span>© 2026 Mehmet Ş. Taşkesen</span>
+    <nav aria-label="Legal">
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+    </nav>
+</footer>
+
+</body>
+</html>

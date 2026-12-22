@@ -11,6 +11,8 @@
     --link: #0066cc;
 
     --content-width: 720px;
+
+    --archive-width: 960px;
 }
 
 
@@ -53,6 +55,16 @@ body {
     padding: 88px 0 48px;
 }
 
+
+/* Archive pages use a wider container than legal/article pages, while the
+   article reading measure stays unchanged. Scoped to archive-page only so
+   homepages, product pages, privacy and support are unaffected. */
+
+.container.archive-page {
+    width: min(calc(100% - 48px), var(--archive-width));
+
+    padding-top: 64px;
+}
 
 /* --------------------------------------------------
    Links
@@ -518,12 +530,35 @@ footer {
     font-size: 12px;
 }
 
+/* Only editorial pages opt into the viewport-height layout and direct footer. */
+body.editorial-page {
+    --editorial-width: 680px;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body.editorial-page.archive-layout {
+    --editorial-width: var(--archive-width);
+}
+
+body.editorial-page > .container,
+body.editorial-page > footer {
+    width: min(calc(100% - 48px), var(--editorial-width));
+}
+
+body.editorial-page > footer {
+    margin-block-start: auto;
+    margin-inline: auto;
+    padding: 24px 0 32px;
+}
+
 footer nav {
     display: flex;
 
     gap: 14px;
 }
-
 
 /* External link distinction */
 
@@ -942,7 +977,7 @@ a.external::after {
 }
 
 .article-toc a {
-    color: var(--tertiary);
+    color: var(--secondary);
 }
 
 .article-toc a:hover {

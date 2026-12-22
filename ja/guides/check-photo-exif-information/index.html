@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>写真のEXIF情報を確認する方法｜iPhone・Google フォト・ExifTool | Mehmet Ş. Taşkesen</title>
+
+    <meta
+        name="description"
+        content="写真のEXIF情報（撮影日時、機種、露出、GPS位置情報など）を確認する方法を、iPhoneの写真アプリ、Google フォト、ExifToolの手順で解説します。"
+    >
+
+    <link rel="canonical" href="https://mehmeet.com/ja/guides/check-photo-exif-information/">
+
+
+
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+    <meta property="og:title" content="写真のEXIF情報を確認する方法">
+    <meta property="og:description" content="写真のEXIF情報（撮影日時、機種、露出、GPS位置情報など）を確認する方法を、iPhoneの写真アプリ、Google フォト、ExifToolの手順で解説します。">
+    <meta property="og:url" content="https://mehmeet.com/ja/guides/check-photo-exif-information/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="写真のEXIF情報を確認する方法">
+    <meta name="twitter:description" content="写真のEXIF情報（撮影日時、機種、露出、GPS位置情報など）を確認する方法を、iPhoneの写真アプリ、Google フォト、ExifToolの手順で解説します。">
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/guides/article.css">
+    <link rel="stylesheet" href="/guides/product-promo.css">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png">
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "写真のEXIF情報を確認する方法",
+      "description": "写真のEXIF情報（撮影日時、機種、露出、GPS位置情報など）を確認する方法を、iPhoneの写真アプリ、Google フォト、ExifToolの手順で解説します。",
+      "author": {
+        "@type": "Person",
+        "name": "Mehmet Ş. Taşkesen"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mehmet Ş. Taşkesen",
+        "url": "https://mehmeet.com/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mehmeet.com/ja/guides/check-photo-exif-information/"
+      },
+      "datePublished": "2026-12-23"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mehmeet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "写真のEXIF情報を確認する方法",
+          "item": "https://mehmeet.com/ja/guides/check-photo-exif-information/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+
+<body class="editorial-page">
+
+<main class="container legal-page article-page">
+
+    <header class="legal-header">
+
+        <a href="/ja/" class="back-link">← ホーム</a>
+
+        <a href="/ja/guides/" class="back-link">← ガイド・記事</a>
+
+
+
+        <span class="article-category">写真</span>
+
+        <h1>写真のEXIF情報を確認する方法</h1>
+
+        <p class="article-subtitle">iPhone・Google フォト・ExifToolで、撮影情報と位置情報を確かめる</p>
+
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-23">2026-12-23</time> · 読了時間：約3分</p>
+    </header>
+
+    <nav class="article-toc" aria-label="目次"><h2>目次</h2><ul><li class="toc-level-2"><a href="#1-iphone">1. iPhoneの写真アプリで確認する</a></li><li class="toc-level-2"><a href="#2-android-google-galaxy">2. AndroidのGoogle フォトやGalaxyで確認する</a></li><li class="toc-level-2"><a href="#3-exif">3. EXIFで確認できる主な情報</a></li><li class="toc-level-2"><a href="#4-exiftool">4. パソコンのExifToolでファイルを調べる</a></li><li class="toc-level-2"><a href="#5">5. 確認結果を読むときの注意点</a></li></ul></nav>
+
+
+
+    <section class="article-content">
+
+        <article>
+
+            <p>写真の撮影日時や機種を手早く見るには、iPhoneなら「写真」で画像を開いて上にスワイプします。AndroidのGoogle フォトでも、写真を開いて上にスワイプすると概要を確認できます。送る予定のファイルにGPS座標や撮影設定が入っているかまで知りたいときは、そのファイルをパソコンでExifToolに読み込ませます。</p>
+<h2 id="1-iphone">1. iPhoneの写真アプリで確認する</h2>
+<ol>
+<li>「写真」で対象の画像を開きます。
+</li>
+<li>上にスワイプするか、情報ボタンをタップします。
+</li>
+<li>表示される撮影日時、使用された機器、撮影地などを確認します。
+</li>
+</ol>
+<p>写真によってはレンズやシャッター速度も表示されます。画面に項目が見当たらないときは、元の写真や書き出したファイルを直接調べると、保存されているタグを確認できます。 <a href="https://support.apple.com/ja-jp/guide/iphone/iph0edb9c18f/ios">Appleの写真情報ガイド</a></p>
+<h2 id="2-android-google-galaxy">2. AndroidのGoogle フォトやGalaxyで確認する</h2>
+<ol>
+<li>Google フォトで確認したい写真を開きます。
+</li>
+<li>上にスワイプします。その他アイコンから「概要」を開く方法もあります。
+</li>
+<li>日時や、表示されていれば撮影場所を確認します。
+</li>
+</ol>
+<p>Google フォトの地名には、カメラが記録した場所のほか、アプリが推定した場所や手動で入力した場所もあります。地名が表示されるだけでは、ファイルにGPSが入っているかは判断できません。 <a href="https://support.google.com/photos/answer/6128850?co=GENIE.Platform%3DAndroid&amp;hl=ja">Google フォトの写真編集ヘルプ</a> · <a href="https://support.google.com/photos/answer/6153599?co=GENIE.Platform%3DAndroid&amp;hl=ja">撮影場所のヘルプ</a></p>
+<p>Galaxyの「ギャラリー」でも、写真を開いて上にスワイプすると、日時や撮影機器、場所などを確認できます。表示される情報は写真や端末によって異なります。 <a href="https://www.samsung.com/jp/one-ui/features/5-1-1/">Samsung JapanのOne UIガイド</a></p>
+<h2 id="3-exif">3. EXIFで確認できる主な情報</h2>
+<p>EXIFは写真ファイルに撮影情報を保存する規格です。たとえば、<code>DateTimeOriginal</code> は撮影日時、<code>Model</code> は機器の機種、<code>ExposureTime</code> は露出時間を表します。<code>GPSLatitude</code> と <code>GPSLongitude</code> は緯度と経度です。すべての写真に同じ項目が入るわけではなく、位置情報がXMPなど別の形式に入ることもあります。 <a href="https://exiftool.org/TagNames/EXIF.html">ExifToolのEXIFタグ一覧</a> · <a href="https://exiftool.org/faq.html#Q3">ExifTool FAQ</a></p>
+<h2 id="4-exiftool">4. パソコンのExifToolでファイルを調べる</h2>
+<p>次の例は読み取り専用です。スマートフォンの画面に表示される情報とは別に、ExifToolが写真ファイルから読み取れる項目を調べます。<code>photo.jpg</code> は確認したいファイルのパスに置き換えます。</p>
+<p>ExifToolの導入には<a href="https://exiftool.org/install.html">公式のインストール手順</a>を参照してください。ファイル名やフォルダ名に空白がある場合は、<code>&quot;写真 コピー/商品 写真.jpg&quot;</code> のように、パス全体を半角のダブルクォーテーションで囲みます。</p>
+<pre><code language="text">exiftool -a -G1 -s photo.jpg</code></pre>
+<p><code>-a</code> は同じ名前のタグも表示し、<code>-G1</code> はグループ名、<code>-s</code> はタグ名を表示します。たとえば <code>[ExifIFD]</code> の <code>DateTimeOriginal</code> は撮影日時です。<code>[Composite]</code> には、ほかのタグからExifToolが計算した値も含まれます。 <a href="https://exiftool.org/faq.html#Q2">ExifTool FAQ</a></p>
+<p>GPSのグループに絞る場合は、次のように指定します。EXIFのGPSタグが表示されなくても、ほかのグループに位置情報が入っている可能性があるため、必要に応じて上の一覧も確認します。 <a href="https://exiftool.org/faq.html#Q3">ExifTool FAQ</a></p>
+<pre><code language="text">exiftool -a -gps:all photo.jpg</code></pre>
+<p>位置情報を外して送りたいときは、<a href="https://mehmeet.com/ja/guides/remove-photo-location-information/">写真の位置情報を削除する方法</a>を参照してください。</p>
+<h2 id="5">5. 確認結果を読むときの注意点</h2>
+<ul>
+<li>送信前の確認では、ライブラリの元画像と区別して、実際に送る書き出しファイルを調べます。
+</li>
+<li>GPSタグが見つからなくても、看板や建物など撮影場所の手がかりが写っていることがあります。
+</li>
+<li>EXIFは編集や削除ができるため、記録された日時、機種、座標だけで写真の真正性を証明することはできません。
+</li>
+</ul>
+
+            <p class="article-disclaimer">手順は2026年12月22日時点でApple、Google、ExifToolの公式ドキュメントを確認して作成しました。表示項目やメニュー名はOS、アプリのバージョン、端末、地域によって異なる場合があります。</p>
+
+        </article>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+
+<footer>
+    <span>© 2026 Mehmet Ş. Taşkesen</span>
+    <nav aria-label="サイト情報">
+        <a href="/privacy/">プライバシー</a>
+        <a href="/support/">サポート</a>
+    </nav>
+</footer>
+
+</body>
+</html>

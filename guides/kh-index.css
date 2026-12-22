@@ -1,0 +1,153 @@
+/* --------------------------------------------------
+   Knowledge Hub index styles (external preview only)
+-------------------------------------------------- */
+
+.kh-subtitle {
+    margin: 0 0 14px;
+
+    color: var(--secondary);
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.kh-lang-nav {
+    margin: 0 0 16px;
+
+    display: flex;
+    gap: 12px;
+}
+
+.kh-lang-nav a {
+    padding: 4px 10px;
+
+    border: 1px solid var(--line);
+    border-radius: 999px;
+
+    color: var(--tertiary);
+
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.kh-lang-nav a.kh-lang-current {
+    border-color: var(--link);
+
+    color: var(--link);
+}
+
+.kh-lang-nav a:hover {
+    border-color: var(--link);
+
+    color: var(--link);
+}
+
+.kh-latest-heading {
+    margin: 22px 0 10px;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.kh-card-grid {
+    display: grid;
+
+    /* auto-fit collapses empty tracks, so 1–2 cards never leave an empty
+       third column. minmax(min(100%, 260px), 1fr) keeps cards full-width
+       below 260px while producing up to three columns at wide widths. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+
+    gap: 14px;
+
+    margin: 0 0 24px;
+}
+
+.kh-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    padding: 16px;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    background: var(--background);
+
+    transition: border-color 160ms ease;
+}
+
+.kh-card:hover {
+    border-color: var(--link);
+}
+
+.kh-card-link {
+    text-decoration: none;
+
+    color: inherit;
+}
+
+.kh-card-title {
+    margin: 0 0 8px;
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.kh-card-excerpt {
+    margin: 0 0 12px;
+
+    color: var(--secondary);
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.kh-card-meta {
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+
+    margin-top: auto;
+
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--secondary);
+}
+
+.kh-card-category,
+.kh-card-lang,
+.kh-card-date {
+    white-space: nowrap;
+}
+
+.kh-category {
+    margin: 22px 0;
+}
+
+.kh-category h2 {
+    margin: 0 0 8px;
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.kh-category-desc {
+    margin: 0 0 12px;
+
+    color: var(--secondary);
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .kh-card-grid {
+        grid-template-columns: 1fr;
+    }
+}

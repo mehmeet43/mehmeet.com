@@ -468,3 +468,16 @@ footer nav {
         padding: 14px 0;
     }
 }
+
+.home-guides ul {
+    padding-inline-start: 1.25em;
+}
+
+.home-guides-fallback {
+    color: var(--secondary);
+    font-size: 0.9em;
+}
+
+.home-guides li + li {
+    margin-block-start: 0.35em;
+}
