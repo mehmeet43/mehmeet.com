@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>How to Inspect an IPA File Without Installing It | Mehmet Ş. Taşkesen</title>
+
+    <meta
+        name="description"
+        content="A safe, read-only workflow for listing an IPA, reading Info.plist and PrivacyInfo.xcprivacy, hashing the file, and displaying signing information without installing it."
+    >
+
+    <link rel="canonical" href="https://mehmeet.com/guides/how-to-inspect-an-ipa-file-without-installing/">
+
+
+
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+    <meta property="og:title" content="How to Inspect an IPA File Without Installing It">
+    <meta property="og:description" content="A safe, read-only workflow for listing an IPA, reading Info.plist and PrivacyInfo.xcprivacy, hashing the file, and displaying signing information without installing it.">
+    <meta property="og:url" content="https://mehmeet.com/guides/how-to-inspect-an-ipa-file-without-installing/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to Inspect an IPA File Without Installing It">
+    <meta name="twitter:description" content="A safe, read-only workflow for listing an IPA, reading Info.plist and PrivacyInfo.xcprivacy, hashing the file, and displaying signing information without installing it.">
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/guides/article.css">
+    <link rel="stylesheet" href="/guides/product-promo.css">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png">
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to Inspect an IPA File Without Installing It",
+      "description": "A safe, read-only workflow for listing an IPA, reading Info.plist and PrivacyInfo.xcprivacy, hashing the file, and displaying signing information without installing it.",
+      "author": {
+        "@type": "Person",
+        "name": "Mehmet Ş. Taşkesen"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mehmet Ş. Taşkesen",
+        "url": "https://mehmeet.com/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mehmeet.com/guides/how-to-inspect-an-ipa-file-without-installing/"
+      },
+      "datePublished": "2026-12-23"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mehmeet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Inspect an IPA File Without Installing It",
+          "item": "https://mehmeet.com/guides/how-to-inspect-an-ipa-file-without-installing/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+
+<body class="editorial-page">
+
+<main class="container legal-page article-page">
+
+    <header class="legal-header">
+
+        <a href="/" class="back-link">← Home</a>
+
+        <a href="/guides/" class="back-link">← Guides &amp; Articles</a>
+
+
+
+        <span class="article-category">Document Security</span>
+
+        <h1>How to Inspect an IPA File Without Installing It</h1>
+
+
+
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-23">2026-12-23</time> · 7 min read</p>
+    </header>
+
+    <nav class="article-toc" aria-label="Table of contents"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#a-safe-working-pattern">A safe working pattern</a></li><li class="toc-level-2"><a href="#list-the-archive">List the archive</a></li><li class="toc-level-2"><a href="#read-a-known-property-list">Read a known property list</a></li><li class="toc-level-2"><a href="#calculate-a-hash">Calculate a hash</a></li><li class="toc-level-2"><a href="#display-signing-information">Display signing information (with care)</a></li><li class="toc-level-2"><a href="#what-you-can-and-cannot-learn">What you can and cannot learn</a></li><li class="toc-level-2"><a href="#references">References</a></li></ul></nav>
+
+
+
+    <section class="article-content">
+
+        <article>
+
+            <p>You can inspect many parts of <a href="https://mehmeet.com/guides/what-is-an-ipa-file/">an IPA</a> without installing or executing the app. On a Mac, standard command-line tools can list the archive, read its property lists, calculate a hash, and display signing information when a bundle is available on disk. Treat the archive as untrusted data: the goal is to read metadata and structure, not to run what you find.</p>
+<p>This article keeps the original archive unchanged and avoids writing files unless needed. It is not malware analysis, and it cannot prove what an app does after installation. Work in a private temporary directory, avoid double-click extraction tools that may write or execute more than you intend, and never run binaries extracted from an untrusted package.</p>
+<h2 id="a-safe-working-pattern">A safe working pattern</h2>
+<ol>
+<li>Work from a private directory created for this inspection, for example with <code>mktemp -d</code>, not a fixed name under <code>/tmp</code>.
+</li>
+<li>Quote every path, especially paths containing spaces, and keep the original archive in place.
+</li>
+<li>List the archive before reading any member, and check for duplicate names, wildcard characters, unusually large uncompressed sizes, and unexpected paths.
+</li>
+<li>Read or extract only the specific members you need. Prefer streaming one member to standard output over unpacking the whole archive.
+</li>
+<li>Never execute or open extracted executables or bundled code.
+</li>
+<li>Record the archive name, size, and SHA-256 hash before and after the check so you can confirm the archive itself was not altered.
+</li>
+<li>Remove the temporary directory when you are done, after checking that the variable points to your own temporary directory.
+</li>
+</ol>
+<p>Create and clean up a private working directory like this:</p>
+<pre><code language="sh">workdir=$(mktemp -d)
+# Write any temporary copies inside "$workdir".
+rm -rf -- "$workdir"</code></pre>
+<p>Only run <code>rm -rf</code> after confirming that <code>$workdir</code> is the directory returned by <code>mktemp -d</code>.</p>
+<p>Listing and single-member streaming are lower-risk than extracting the entire package, but they are not risk-free. Untrusted archives can contain malformed entries, path-traversal names, duplicate member names, extremely large uncompressed contents, or unexpected executable files. Avoid unrestricted extraction of unknown archives, and be aware that decompression can consume significant time, disk space, or memory even when the compressed file looks small. ZIP listings can also be inaccurate or misleading; treat any anomaly as a reason to stop.</p>
+<h2 id="list-the-archive">List the archive</h2>
+<p>On macOS, <code>unzip</code> can list contents without extracting them:</p>
+<pre><code language="sh">unzip -l "/path/to/file.ipa"
+unzip -v "/path/to/file.ipa"
+unzip -Z1 "/path/to/file.ipa"</code></pre>
+<p><code>-l</code> shows a detailed listing with uncompressed sizes; <code>-v</code> also shows compressed sizes and compression ratios, which helps spot a tiny archive that would expand enormously; <code>-Z1</code> prints one entry per line. A typical IPA has a top-level <code>Payload</code> folder containing an app bundle such as <code>ExampleApp.app</code>. The listing may reveal directories, frameworks, extensions, signature-related files, and duplicate names. Filenames and sizes are metadata; they do not prove what the files contain or whether they are safe.</p>
+<p>Treat member names literally when you read them, and do not use wildcard shorthands such as <code>*</code> or <code>?</code>: <code>unzip</code> interprets those characters as patterns and can concatenate several matching entries into one stream. Copy the exact member name from the listing and quote it. If the listing shows duplicate entries with the same name, do not assume a single result; <code>unzip -p</code> can output more than one matching member.</p>
+<h2 id="read-a-known-property-list">Read a known property list</h2>
+<p>Property lists store structured metadata. IPA app bundles commonly contain <code>Info.plist</code>, which includes identifiers, versions, minimum OS requirements, device-family declarations, and privacy usage-description keys. Property lists can be XML or binary; <code>plutil</code> can read both.</p>
+<p>To stream one member to standard output and read it without creating a file:</p>
+<pre><code language="sh">unzip -p "/path/to/file.ipa" "Payload/ExampleApp.app/Info.plist" | plutil -p -</code></pre>
+<p><code>unzip -p</code> writes the selected member to standard output, and <code>plutil -p -</code> reads the property list from standard input and prints it in readable form. Adjust the path to match the actual app bundle name shown by the listing, and keep the quotes. If you need to keep a copy, write it inside the private directory made with <code>mktemp -d</code> rather than to a predictable path such as <code>/tmp/example-Info.plist</code>. If the property list is binary, <code>plutil</code> can still parse it.</p>
+<p>Useful <code>Info.plist</code> fields often include <code>CFBundleIdentifier</code> (the bundle identifier), <code>CFBundleShortVersionString</code> and <code>CFBundleVersion</code> (version and build), <code>MinimumOSVersion</code> (minimum iOS-family version; <code>LSMinimumSystemVersion</code> is the macOS equivalent), <code>UIDeviceFamily</code> (declared device family), and usage-description keys such as <code>NSCameraUsageDescription</code>.</p>
+<p>The privacy manifest is a separate file, usually <code>Payload/ExampleApp.app/PrivacyInfo.xcprivacy</code>, not part of <code>Info.plist</code>; see <a href="https://mehmeet.com/guides/what-can-an-ipa-file-reveal-about-an-apps-privacy/">how to inspect privacy-related metadata</a> for what these declarations can and cannot establish. Its keys use the <code>NSPrivacy</code> prefix and include <code>NSPrivacyTracking</code> (Boolean tracking status), <code>NSPrivacyTrackingDomains</code> (tracking domains), <code>NSPrivacyCollectedDataTypes</code> (collected data categories), and <code>NSPrivacyAccessedAPITypes</code> (required-reason API categories and reasons). Read it the same way if present:</p>
+<pre><code language="sh">unzip -p "/path/to/file.ipa" "Payload/ExampleApp.app/PrivacyInfo.xcprivacy" | plutil -p -</code></pre>
+<p>The exact keys and values vary by app. A missing key is not proof that the app lacks a capability, and a declared key is not proof that the app uses it.</p>
+<h2 id="calculate-a-hash">Calculate a hash</h2>
+<p>A SHA-256 digest is a fingerprint of the exact bytes of a file:</p>
+<pre><code language="sh">shasum -a 256 "/path/to/file.ipa"</code></pre>
+<p>Record the digest before inspection, and optionally recompute it afterward to confirm the archive itself did not change. A hash is useful on its own for identification and record-keeping; it becomes an integrity check when you compare it with a trusted reference value from a separate, reliable channel. Matching hashes show that the file is identical to that reference; they do not show that the reference or the app is safe. A hash is an integrity identifier, not a verdict.</p>
+<h2 id="display-signing-information-with-care">Display signing information (with care)</h2>
+<p><code>codesign</code> reads a bundle directory on disk, not a member streamed from a ZIP archive. To use it, you need the app bundle extracted into the private directory you created; that step writes many files and is separate from the single-member inspection above. Extract only when you have checked the archive&#x27;s size, entry count, and listing, and do not execute anything from the extracted bundle. If you only piped a property list to <code>plutil</code>, skip this step.</p>
+<p>To display signature information:</p>
+<pre><code language="sh">codesign -dv --verbose=4 "/path/to/private-dir/ExampleApp.app"</code></pre>
+<p>This displays whether a signature is present, certificate and signing-identity details when available, and errors such as a missing signature. It does <strong>not</strong> verify the signature. To ask <code>codesign</code> to verify a complete bundle, use a separate verification command:</p>
+<pre><code language="sh">codesign --verify --strict --verbose=2 "/path/to/private-dir/ExampleApp.app"</code></pre>
+<p>Verification can check signature integrity for a complete bundle, but it is not a safety verdict. A missing signature may reflect an unsigned test package or an incomplete extraction; a passing verification does not prove the publisher is trustworthy, that the app is appropriate for your device, or that provisioning and platform trust checks would succeed. On macOS, even a passing check on an iOS app does not recreate every iOS installation or provisioning decision.</p>
+<p>Apple&#x27;s code-signing guidance explains that iOS requires executable code to be signed and validated, and that a signature can detect unwanted modifications. For a real assessment, use the full bundle and appropriate tooling, and remember that provisioning and device context also matter; see <a href="https://mehmeet.com/guides/what-is-ipa-signing-and-why-is-it-required/">why code signing matters</a> for what signing establishes and what it does not.</p>
+<h2 id="what-you-can-and-cannot-learn">What you can and cannot learn</h2>
+<p>You can often learn the app&#x27;s name, bundle identifier, version, build number, minimum OS, declared device family, usage-description keys, privacy-manifest declarations, embedded frameworks or extensions, package size, and whether a signature artifact exists; see <a href="https://mehmeet.com/guides/whats-inside-an-ipa-file/">what the parts of an IPA mean</a> for a detailed anatomy map. You may also see provisioning-related files when they are present.</p>
+<p>You cannot reliably learn everything from files alone: actual runtime behavior, network traffic, data collection, permissions granted later, server-side behavior, or whether the app is malicious. A privacy usage description or privacy-manifest entry is a declaration, not proof that the app accesses data; a signature file&#x27;s presence is not proof that verification would succeed. Obfuscation, packing, encryption, and missing components can limit what is visible.</p>
+<p>If the archive is encrypted, malformed, truncated, or refuses to list, stop and treat it as untrusted. If the listing suggests path-traversal names, duplicate members, wildcard-heavy names, enormous uncompressed sizes or compression ratios, or unexpected executables, do not extract blindly. For anything beyond a casual metadata check, use a controlled environment and appropriate security tooling, or ask someone with the right expertise.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Apple, TN3125: Inside Code Signing: Provisioning Profiles — https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles
+</li>
+<li>Apple Platform Security: App code signing process — https://support.apple.com/guide/security/app-code-signing-process-sec7c917bf14/web
+</li>
+<li>Apple Developer: Using the latest code signature format — https://developer.apple.com/documentation/xcode/using-the-latest-code-signature-format
+</li>
+<li>Apple Developer: Information Property List — https://developer.apple.com/documentation/bundleresources/information-property-list
+</li>
+<li>Apple Developer: Privacy manifest files — https://developer.apple.com/documentation/bundleresources/privacy-manifest-files
+</li>
+</ul>
+
+            <p class="article-disclaimer">This article is educational and does not provide signing services, certificates, provisioning profiles, or unofficial downloads, and it does not give instructions for bypassing platform protections. Commands and tool behavior can vary by macOS version; verify current syntax before relying on them.</p>
+
+        </article>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+
+<footer>
+    <span>© 2026 Mehmet Ş. Taşkesen</span>
+    <nav aria-label="Legal">
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+    </nav>
+</footer>
+
+</body>
+</html>
