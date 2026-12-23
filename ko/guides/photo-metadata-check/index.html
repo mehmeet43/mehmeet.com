@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>사진 메타데이터 확인 방법: EXIF·위치 정보 점검 | Mehmet Ş. Taşkesen</title>
+
+    <meta
+        name="description"
+        content="사진 메타데이터 확인 방법을 정리합니다. EXIF·GPS·XMP 정보가 무엇인지, 아이폰 사진 앱과 ExifTool로 어떻게 확인하며 어떤 한계가 있는지 설명합니다."
+    >
+
+    <link rel="canonical" href="https://mehmeet.com/ko/guides/photo-metadata-check/">
+
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+    <meta property="og:title" content="사진 메타데이터 확인 방법: EXIF와 위치 정보 점검 가이드">
+    <meta property="og:description" content="사진 메타데이터 확인 방법을 정리합니다. EXIF·GPS·XMP 정보가 무엇인지, 아이폰 사진 앱과 ExifTool로 어떻게 확인하며 어떤 한계가 있는지 설명합니다.">
+    <meta property="og:url" content="https://mehmeet.com/ko/guides/photo-metadata-check/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="사진 메타데이터 확인 방법: EXIF와 위치 정보 점검 가이드">
+    <meta name="twitter:description" content="사진 메타데이터 확인 방법을 정리합니다. EXIF·GPS·XMP 정보가 무엇인지, 아이폰 사진 앱과 ExifTool로 어떻게 확인하며 어떤 한계가 있는지 설명합니다.">
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/guides/article.css">
+    <link rel="stylesheet" href="/guides/product-promo.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png">
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "사진 메타데이터 확인 방법: EXIF와 위치 정보 점검 가이드",
+      "description": "사진 메타데이터 확인 방법을 정리합니다. EXIF·GPS·XMP 정보가 무엇인지, 아이폰 사진 앱과 ExifTool로 어떻게 확인하며 어떤 한계가 있는지 설명합니다.",
+      "author": {
+        "@type": "Person",
+        "name": "Mehmet Ş. Taşkesen"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mehmet Ş. Taşkesen",
+        "url": "https://mehmeet.com/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mehmeet.com/ko/guides/photo-metadata-check/"
+      },
+      "datePublished": "2026-12-23"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://mehmeet.com/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드 및 글",
+          "item": "https://mehmeet.com/ko/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "사진 메타데이터 확인 방법: EXIF와 위치 정보 점검 가이드",
+          "item": "https://mehmeet.com/ko/guides/photo-metadata-check/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+
+<body class="editorial-page">
+
+<main class="container legal-page article-page">
+
+    <header class="legal-header">
+
+        <a href="/ko/" class="back-link">← 홈</a>
+
+        <a href="/ko/guides/" class="back-link">← 가이드 및 글</a>
+
+
+        <span class="article-category">사진</span>
+
+        <h1>사진 메타데이터 확인 방법: EXIF와 위치 정보 점검 가이드</h1>
+
+        <p class="article-subtitle">사진 앱과 ExifTool로 파일에 저장된 정보를 확인하고 공유 전에 점검하는 방법</p>
+
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-23">2026-12-23</time> · 읽는 데 5분</p>
+    </header>
+
+    <nav class="article-toc" aria-label="목차"><h2>목차</h2><ul><li class="toc-level-2"><a href="#1-exif">1. 사진 메타데이터와 EXIF란?</a></li><li class="toc-level-2"><a href="#2">2. 아이폰 사진 앱에서 확인하기</a></li><li class="toc-level-2"><a href="#3-exiftool">3. ExifTool로 파일의 태그 확인하기</a></li><li class="toc-level-2"><a href="#4">4. 온라인 도구와 로컬 도구, 무엇을 쓸까</a></li><li class="toc-level-2"><a href="#5">5. 확인한 뒤 위치 정보를 다룰 때</a></li><li class="toc-level-2"><a href="#6">6. 결과를 해석할 때의 한계</a></li></ul></nav>
+
+
+    <section class="article-content">
+
+        <article>
+
+            <p>사진 파일에는 눈에 보이는 이미지 외에도 촬영 시각, 사용한 기기, 카메라 설정, 때로는 촬영 장소의 좌표까지 함께 저장될 수 있습니다. 이런 정보를 사진 메타데이터라고 하며, 그중 대표적인 형식이 EXIF입니다. 이 글에서는 사진 메타데이터가 무엇인지, 아이폰 사진 앱과 ExifTool로 어떻게 확인하는지, 그리고 확인 결과를 어디까지 믿을 수 있는지 설명합니다.</p>
+<h2 id="1-exif">1. 사진 메타데이터와 EXIF란?</h2>
+<p>EXIF는 JPEG 같은 이미지 파일에 촬영 정보를 담기 위해 널리 쓰이는 형식입니다. 파일에는 촬영 날짜와 시간, 카메라나 휴대폰 모델, 노출 설정, GPS 위치 같은 값이 태그 형태로 들어갈 수 있습니다. XMP처럼 다른 형식도 위치나 설명 정보를 함께 담을 수 있습니다. 모든 사진에 같은 태그가 들어 있는 것은 아니며, 카메라와 편집 앱, 파일을 다시 저장한 소프트웨어에 따라 남는 정보가 달라집니다. <a href="https://exiftool.org/faq.html">ExifTool FAQ</a></p>
+<table><tr><th>데이터</th><th>주로 저장되는 곳</th><th>예시</th></tr><tr><td>촬영 날짜와 시간</td><td>EXIF (<code>DateTimeOriginal</code>)</td><td>셔터를 누른 시각</td></tr><tr><td>기기 또는 모델</td><td>EXIF (<code>Make</code>, <code>Model</code>)</td><td>카메라나 휴대폰 모델명</td></tr><tr><td>노출 설정</td><td>EXIF (<code>ExposureTime</code>, <code>ISO</code> 등)</td><td>셔터 속도, 조리개, 감도</td></tr><tr><td>위치 정보</td><td>EXIF GPS 그룹, 경우에 따라 XMP</td><td>위도와 경도</td></tr><tr><td>설명과 평가</td><td>XMP, EXIF 또는 다른 그룹</td><td>캡션, 키워드, 편집 메모</td></tr></table>
+<h2 id="2">2. 아이폰 사진 앱에서 확인하기</h2>
+<p>아이폰의 사진 앱에서 사진이나 동영상을 열고 위로 쓸어올리거나 정보 버튼을 탭하면 저장된 정보를 볼 수 있습니다. 파일에 따라 촬영한 기기, 날짜와 시간, 렌즈·셔터 속도·파일 크기 같은 카메라 메타데이터, 촬영한 장소가 표시됩니다. 위치를 탭해 지도에서 확인할 수 있으며, 날짜·시간·위치를 바꾸려면 <code>정보 조정</code> 메뉴를 사용합니다. <a href="https://support.apple.com/ko-kr/guide/iphone/iph0edb9c18f/ios">Apple iPhone 사용 설명서</a></p>
+<p>다만 사진 앱에 보이는 정보는 요약이고, 사용자가 추가하거나 변경한 위치가 함께 표시될 수 있습니다. 앱에서 조정한 위치는 라이브러리 화면에 반영될 뿐 내보낸 파일의 모든 태그를 바꾸지는 않을 수 있으므로, 중요한 파일은 공유하기 전에 파일 수준에서 한 번 더 확인하는 편이 안전합니다. <a href="https://support.apple.com/ko-kr/guide/personal-safety/ips0d7a5df82/web">Apple 개인 안전 사용 설명서</a></p>
+<h2 id="3-exiftool">3. ExifTool로 파일의 태그 확인하기</h2>
+<p>파일 안의 태그를 직접 확인하려면 명령줄 도구인 ExifTool을 사용할 수 있습니다. 먼저 공식 설치 안내에 따라 운영체제에 맞게 설치합니다. <a href="https://exiftool.org/install.html">ExifTool 설치 안내</a></p>
+<p>터미널에서 사진 파일의 전체 태그를 보려면 다음과 같이 입력합니다.</p>
+<pre><code language="text">exiftool -a -G1 -s photo.jpg</code></pre>
+<p><code>photo.jpg</code> 대신 확인하려는 파일의 경로를 적습니다. 경로에 공백이 있으면 <code>&quot;/Users/name/Photo Copies/photo one.jpg&quot;</code>처럼 전체 경로를 따옴표로 감쌉니다. <code>-a</code>는 같은 이름의 태그가 여러 개 있어도 모두 보여 주고, <code>-G1</code>은 태그가 속한 그룹 이름을 표시하며, <code>-s</code>는 짧은 태그 이름을 사용합니다. 이 명령은 파일을 읽기만 하며 내용을 바꾸지 않습니다. <a href="https://exiftool.org/exiftool_pod.html">ExifTool 명령줄 문서</a></p>
+<p>GPS 태그만 빠르게 보고 싶다면 다음 명령을 사용할 수 있습니다.</p>
+<pre><code language="text">exiftool -a -gps:all photo.jpg</code></pre>
+<p>이 명령은 <code>GPS</code> 그룹의 태그만 보여 줍니다. 출력이 비어 있다고 해서 위치 정보가 전혀 없다는 뜻은 아닙니다. 위치 좌표는 XMP의 <code>XMP-exif</code> 그룹처럼 다른 곳에 들어 있을 수도 있으므로, 전체 목록에서 <code>GPS</code>, <code>XMP-exif</code>, <code>Composite</code> 같은 그룹을 함께 확인해야 합니다. <a href="https://exiftool.org/TagNames/GPS.html">ExifTool GPS 태그 문서</a> · <a href="https://exiftool.org/TagNames/XMP.html">ExifTool XMP 태그 문서</a></p>
+<p>예를 들어 전체 목록의 일부는 다음처럼 보일 수 있습니다.</p>
+<pre><code language="text">[IFD0]     Model            : Example X100
+[ExifIFD]  DateTimeOriginal : 2026:12:01 09:14:02
+[GPS]      GPSLatitude      : 35 deg 41' 22.20" N
+[GPS]      GPSLongitude     : 139 deg 41' 30.12" E
+[XMP-exif] GPSLatitude      : 35 deg 41' 22.20" N</code></pre>
+<p>표시되는 값과 태그 순서는 파일마다 다르며, 같은 위치 정보가 EXIF와 XMP에 함께 들어 있을 수도 있습니다.</p>
+<h2 id="4">4. 온라인 도구와 로컬 도구, 무엇을 쓸까</h2>
+<p>브라우저에서 파일을 올려 태그를 보여 주는 온라인 EXIF 확인 도구도 있습니다. 빠르게 살펴볼 때는 편리하지만, 파일을 서비스로 전송한다는 점을 기억해야 합니다. 파일이 메모리에서만 처리되는지, 저장되거나 기록되는지는 도구마다 다르므로 해당 서비스의 개인정보 처리 방식을 직접 확인해야 합니다. 민감한 사진이라면 파일을 외부로 보내지 않고 ExifTool 같은 로컬 도구로 확인하는 편이 안전합니다.</p>
+<p>온라인 도구의 요약 화면은 도구가 해석한 태그만 보여 줍니다. 화면에 위치가 없다고 해서 파일의 다른 그룹까지 확인한 것은 아니며, 온라인 확인 도구가 메타데이터를 대신 삭제해 주는 것은 아닙니다.</p>
+<h2 id="5">5. 확인한 뒤 위치 정보를 다룰 때</h2>
+<p>메타데이터를 확인한 뒤 위치 정보를 줄이거나 지우고 싶다면, 먼저 원본을 보관하고 복사본이나 공유 설정에서 작업하는 것이 좋습니다.</p>
+<ul>
+<li><strong>아이폰 공유 설정</strong>: 사진 앱에서 공유할 사진을 고르고 공유 버튼을 누른 다음 <code>옵션</code>으로 이동해 <code>위치</code>를 끕니다. 그러면 옵션 버튼 위에 <code>위치가 포함되지 않음</code>이 표시됩니다. 이 설정은 해당 공유에만 적용되며, 다른 경로로 내보낸 파일이 자동으로 정리되지는 않습니다. <a href="https://support.apple.com/ko-kr/guide/personal-safety/ips0d7a5df82/web">Apple 개인 안전 사용 설명서</a>
+</li>
+<li><strong>사진 앱의 위치 편집</strong>: 사진 앱에서 사진을 연 뒤 정보 버튼을 눌러 <code>정보 조정</code> &gt; <code>위치 조정</code> &gt; <code>위치 없음</code>을 선택하면 앱에 표시되는 장소를 바꿀 수 있습니다. 다만 이는 앱이 보여 주는 위치를 다루는 것이므로, 내보낸 파일의 태그를 별도로 확인해야 합니다.
+</li>
+<li><strong>Google 포토</strong>: Google 포토에서는 사용자가 추가한 위치나 서비스가 추정한 위치만 변경하거나 삭제할 수 있습니다. 카메라가 사진에 자동으로 기록한 위치는 Google 포토에서 수정하거나 삭제할 수 없습니다. <a href="https://support.google.com/photos/answer/6153599?co=GENIE.Platform%3DAndroid&amp;hl=ko">Google 포토 고객센터</a>
+</li>
+<li><strong>파일 단위 정리</strong>: 파일에 저장된 태그를 직접 다루려면 복사본에서 메타데이터 편집 도구나 명령줄 도구를 사용하고, 작업 후 결과 파일을 다시 확인합니다.
+</li>
+</ul>
+<h2 id="6">6. 결과를 해석할 때의 한계</h2>
+<p>메타데이터 확인은 파일에 어떤 정보가 들어 있는지 알아내는 과정이지, 사진의 진위나 촬영 의도를 증명하는 과정이 아닙니다. 다음과 같은 한계를 함께 기억해야 합니다.</p>
+<ul>
+<li>앱에 위치가 보이지 않아도 파일의 다른 그룹에 위치 정보가 남아 있을 수 있습니다.
+</li>
+<li>GPS 태그가 비어 있다고 해서 사진이 완전히 익명이라는 뜻은 아닙니다. 간판, 건물, 창문에 비친 모습처럼 사진 자체에 드러난 단서는 그대로 남습니다.
+</li>
+<li>태그 이름과 값은 파일 형식, 카메라, 편집 이력, ExifTool 버전에 따라 달라질 수 있습니다.
+</li>
+<li>메타데이터를 지우는 것과 사진을 안전하게 공유하는 것은 다른 문제입니다. 공유할 파일을 정확히 지정하고, 파일을 연 뒤 방향과 색상도 확인하세요.
+</li>
+</ul>
+<p>공유 전 점검은 간단합니다. 사진 앱에서 대략적인 정보를 본 뒤, 실제로 보낼 파일에 <code>exiftool -a -G1 -s</code>와 <code>exiftool -a -gps:all</code>을 실행해 전체 그룹과 위치 관련 태그를 확인하고, 마지막으로 사진에 보이는 단서까지 살펴보면 됩니다.</p>
+
+            <p class="article-disclaimer">공식 ExifTool 및 Apple·Google 문서를 2026-12-23에 확인했습니다. 메뉴 이름과 표시되는 옵션, 파일 형식별 동작은 기기·운영체제·앱 버전에 따라 달라질 수 있습니다. 메타데이터를 지우는 것은 완전한 익명화를 보장하지 않으며, 사진에 보이는 장소 단서는 그대로 남을 수 있습니다. 중요한 파일은 원본을 보관하고 복사본에서 결과를 확인하세요.</p>
+
+        </article>
+    </section>
+
+
+
+
+
+
+
+</main>
+
+<footer>
+    <span>© 2026 Mehmet Ş. Taşkesen</span>
+    <nav aria-label="법적 고지">
+        <a href="/privacy/">개인정보 보호</a>
+        <a href="/support/">지원</a>
+    </nav>
+</footer>
+
+</body>
+</html>

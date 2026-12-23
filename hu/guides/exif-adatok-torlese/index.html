@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EXIF-adatok törlése: fotómetaadatok eltávolítása | Mehmet Ş. Taşkesen</title>
+
+    <meta
+        name="description"
+        content="Ismerd meg, hogyan távolíthatsz el EXIF-adatokat és helyadatokat fotókból: lehetőségek iPhone-on, Macen és a Google Fotókban, ExifTool-tisztítás kópián, ellenőrzés és korlátok."
+    >
+
+    <link rel="canonical" href="https://mehmeet.com/hu/guides/exif-adatok-torlese/">
+
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+    <meta property="og:title" content="EXIF-adatok törlése: fotómetaadatok eltávolítása biztonságosan">
+    <meta property="og:description" content="Ismerd meg, hogyan távolíthatsz el EXIF-adatokat és helyadatokat fotókból: lehetőségek iPhone-on, Macen és a Google Fotókban, ExifTool-tisztítás kópián, ellenőrzés és korlátok.">
+    <meta property="og:url" content="https://mehmeet.com/hu/guides/exif-adatok-torlese/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="EXIF-adatok törlése: fotómetaadatok eltávolítása biztonságosan">
+    <meta name="twitter:description" content="Ismerd meg, hogyan távolíthatsz el EXIF-adatokat és helyadatokat fotókból: lehetőségek iPhone-on, Macen és a Google Fotókban, ExifTool-tisztítás kópián, ellenőrzés és korlátok.">
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/guides/article.css">
+    <link rel="stylesheet" href="/guides/product-promo.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png">
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "EXIF-adatok törlése: fotómetaadatok eltávolítása biztonságosan",
+      "description": "Ismerd meg, hogyan távolíthatsz el EXIF-adatokat és helyadatokat fotókból: lehetőségek iPhone-on, Macen és a Google Fotókban, ExifTool-tisztítás kópián, ellenőrzés és korlátok.",
+      "author": {
+        "@type": "Person",
+        "name": "Mehmet Ş. Taşkesen"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mehmet Ş. Taşkesen",
+        "url": "https://mehmeet.com/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mehmeet.com/hu/guides/exif-adatok-torlese/"
+      },
+      "datePublished": "2026-12-23"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kezdőlap",
+          "item": "https://mehmeet.com/hu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Útmutatók és cikkek",
+          "item": "https://mehmeet.com/hu/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "EXIF-adatok törlése: fotómetaadatok eltávolítása biztonságosan",
+          "item": "https://mehmeet.com/hu/guides/exif-adatok-torlese/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+
+<body class="editorial-page">
+
+<main class="container legal-page article-page">
+
+    <header class="legal-header">
+
+        <a href="/hu/" class="back-link">← Kezdőlap</a>
+
+        <a href="/hu/guides/" class="back-link">← Útmutatók és cikkek</a>
+
+
+        <span class="article-category">Fényképezés</span>
+
+        <h1>EXIF-adatok törlése: fotómetaadatok eltávolítása biztonságosan</h1>
+
+        <p class="article-subtitle">Lehetőségek iPhone-on, Macen és a Google Fotókban, majd ExifTool-tisztítás és ellenőrzés kópián, lépésről lépésre</p>
+
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-23">2026-12-23</time> · Olvasási idő: 6 perc</p>
+    </header>
+
+    <nav class="article-toc" aria-label="Tartalomjegyzék"><h2>Ezen az oldalon</h2><ul><li class="toc-level-2"><a href="#1-mik-azok-az-exif-adatok-s-a-metaadatok">1. Mik azok az EXIF-adatok és a metaadatok?</a></li><li class="toc-level-2"><a href="#2-t-rl-s-el-tt-d-ntsd-el-mit-szeretn-l-elt-vol-tani">2. Törlés előtt döntsd el, mit szeretnél eltávolítani</a></li><li class="toc-level-2"><a href="#3-helyadatok-kezel-se-iphone-on-macen-s-a-google-fot-kban">3. Helyadatok kezelése iPhone-on, Macen és a Google Fotókban</a></li><li class="toc-level-3"><a href="#helyadatok-kihagy-sa-iphone-on-t-rt-n-megoszt-skor">Helyadatok kihagyása iPhone-on történő megosztáskor</a></li><li class="toc-level-3"><a href="#a-fot-hely-nek-m-dos-t-sa-az-iphone-on-s-a-macen">A fotó helyének módosítása az iPhone-on és a Macen</a></li><li class="toc-level-3"><a href="#a-helyadatok-gy-jt-s-nek-le-ll-t-sa-a-j-v-beli-felv-telekhez">A helyadatok gyűjtésének leállítása a jövőbeli felvételekhez</a></li><li class="toc-level-3"><a href="#helyadatok-a-google-fot-kban-android">Helyadatok a Google Fotókban (Android)</a></li><li class="toc-level-2"><a href="#4-f-jlszint-tiszt-t-s-exiftool-seg-ts-g-vel-k-pi-n">4. Fájlszintű tisztítás ExifTool segítségével, kópián</a></li><li class="toc-level-3"><a href="#el-sz-r-vizsg-ld-meg-a-f-jlt">Először vizsgáld meg a fájlt</a></li><li class="toc-level-3"><a href="#minden-metaadat-elt-vol-t-sa-a-k-pi-r-l">Minden metaadat eltávolítása a kópiáról</a></li><li class="toc-level-2"><a href="#5-az-eredm-ny-ellen-rz-se-megoszt-s-el-tt">5. Az eredmény ellenőrzése megosztás előtt</a></li><li class="toc-level-2"><a href="#6-gyakori-hib-k">6. Gyakori hibák</a></li></ul></nav>
+
+
+    <section class="article-content">
+
+        <article>
+
+            <p>Egy fotó nemcsak a látható képet tartalmazza: a fájlba mentett metaadatok között lehet a készítés dátuma és ideje, a készüléktípus, a kamerabeállítások és gyakran a felvétel helye is. Az EXIF ezeknek az adatoknak a legelterjedtebb tárolási formája. Ez az útmutató végigveszi, hogyan döntheted el, mit szeretnél törölni, milyen lehetőségeket kínál az iPhone, a Mac és a Google Fotók, majd hogyan tisztítható egy kópia ExifTool segítségével, és hogyan ellenőrizheted az eredményt.</p>
+<h2 id="1-mik-azok-az-exif-adatok-s-a-metaadatok">1. Mik azok az EXIF-adatok és a metaadatok?</h2>
+<p>Az EXIF olyan szabvány, amelyet JPEG és más képfájlok felvételi adatainak tárolására használnak. A fájlban címkék formájában szerepelhet a felvétel dátuma és ideje, a kamera vagy telefon márkája és modellje, az expozíciós beállítások, valamint a GPS-hely. Az XMP-hez hasonló más formátumok is hordozhatnak hely- vagy leíró adatokat. Nem minden fotó tartalmazza ugyanazokat a címkéket; a kamera, a szerkesztő alkalmazás és a fájlt újraíró szoftver dönti el, mi marad benne. <a href="https://exiftool.org/faq.html">ExifTool FAQ</a></p>
+<table><tr><th>Adat</th><th>Általában hol tárolódik</th><th>Példa</th></tr><tr><td>A felvétel dátuma és ideje</td><td>EXIF (<code>DateTimeOriginal</code>)</td><td>Az exponálás pillanata</td></tr><tr><td>Készülék vagy modell</td><td>EXIF (<code>Make</code>, <code>Model</code>)</td><td>Kamera vagy telefon típusa</td></tr><tr><td>Expozíciós beállítások</td><td>EXIF (<code>ExposureTime</code>, <code>ISO</code> stb.)</td><td>Zársebesség, rekesz, ISO</td></tr><tr><td>Helyadatok</td><td>EXIF GPS-csoport, esetenként XMP</td><td>Földrajzi szélesség és hosszúság</td></tr><tr><td>Leírás és értékelés</td><td>XMP, EXIF vagy más csoport</td><td>Felirat, kulcsszó, szerkesztési jegyzet</td></tr></table>
+<h2 id="2-t-rl-s-el-tt-d-ntsd-el-mit-szeretn-l-elt-vol-tani">2. Törlés előtt döntsd el, mit szeretnél eltávolítani</h2>
+<p>A metaadatok törlése nem egyetlen művelet. Elképzelhető, hogy csak a fotó készítési helyét szeretnéd eltüntetni, vagy a dátummal, a készülékadatokkal és a leírásokkal együtt szélesebb tisztítást végzel. Az alkalmazáson belüli helymódosítás és a fájlban lévő címkék törlése két külön dolog. Ráadásul a képen látható nyomok – táblák, épületek, tükröződések – a metaadatok törlése után is megmaradnak, így a törlés nem jelent teljes anonimitást. Fontos fotóknál őrizd meg az eredetit, és kópián dolgozz.</p>
+<h2 id="3-helyadatok-kezel-se-iphone-on-macen-s-a-google-fot-kban">3. Helyadatok kezelése iPhone-on, Macen és a Google Fotókban</h2>
+<p>A menünevek és az elérhető lehetőségek alkalmazás- és rendszerverziótól függően változhatnak.</p>
+<h3 id="helyadatok-kihagy-sa-iphone-on-t-rt-n-megoszt-skor">Helyadatok kihagyása iPhone-on történő megosztáskor</h3>
+<p>A Fotók appban nyisd meg a fotót, koppints a megosztás gombra, majd a Beállítások elemre. Kapcsold ki a Helyadatok beállítást; a Beállítások gomb felett ekkor a „Helyzet nélkül” felirat jelenik meg. Ez a beállítás az adott megosztásra vonatkozik. <a href="https://support.apple.com/hu-hu/guide/personal-safety/ips0d7a5df82/web">Apple személyes biztonsági útmutató</a> Ha a „Minden Fotók-adat” be van kapcsolva, az eredeti fájlt a szerkesztési előzményekkel és a metaadatokkal együtt osztod meg (ez a lehetőség csak AirDrop esetén érhető el), ezért hagyd kikapcsolva. A más alkalmazásból küldött vagy külön exportált kópiát is ellenőrizd. <a href="https://support.apple.com/hu-hu/guide/iphone/iphf28f17237/ios">Apple megosztási útmutató</a></p>
+<h3 id="a-fot-hely-nek-m-dos-t-sa-az-iphone-on-s-a-macen">A fotó helyének módosítása az iPhone-on és a Macen</h3>
+<p>Az iPhone-on a Fotók appban nyisd meg a fotót, koppints az információs gombra, majd válaszd az Információk módosítása &gt; Helyzet módosítása &gt; Nincs helyzet lehetőséget. A Mac Fotók appjában jelöld ki a fotókat, majd a Kép &gt; Helyzet menüben válaszd a Helyzet elrejtése vagy a Visszaállítás az eredeti helyre lehetőséget. Ezek a műveletek az alkalmazás által megjelenített helyet módosítják; az exportált fájlt továbbra is ellenőrizd fájlszinten. <a href="https://support.apple.com/hu-hu/guide/personal-safety/ips0d7a5df82/web">Apple személyes biztonsági útmutató</a></p>
+<h3 id="a-helyadatok-gy-jt-s-nek-le-ll-t-sa-a-j-v-beli-felv-telekhez">A helyadatok gyűjtésének leállítása a jövőbeli felvételekhez</h3>
+<p>Az iPhone-on a Beállítások &gt; Adatvédelem és biztonság &gt; Helymeghatározás &gt; Kamera menüben válaszd a Soha lehetőséget. Ez a beállítás az új felvételekre van hatással, a korábban készült fotókba mentett helyadatokat nem törli. <a href="https://support.apple.com/hu-hu/guide/personal-safety/ips0d7a5df82/web">Apple személyes biztonsági útmutató</a></p>
+<h3 id="helyadatok-a-google-fot-kban-android">Helyadatok a Google Fotókban (Android)</h3>
+<p>A Google Fotókban csak a becsült helyeket és a fotókhoz manuálisan hozzáadott helyeket módosíthatod vagy távolíthatod el. Ha a kamera automatikusan adta meg a helyet, akkor nem frissítheted és nem törölheted a Google Fotókban. Becsült hely eltávolításához nyisd meg a fotót, majd válaszd a Továbbiak &gt; Szerkesztés &gt; Helyadatok törlése lehetőséget. Több fotó kijelölésekor figyelmeztetést kaphatsz arról, hogy a Google Fotók nem tudja szerkeszteni a kamera által hozzáadott helyadatokat; a folytatáshoz vedd ki ezeket a fotókat a kijelölésből. A Google Fotókon kívül megosztott fájlokra ez a módosítás nem hat, és a készüléken tárolt eredeti hely megjelenhet. <a href="https://support.google.com/photos/answer/6153599?co=GENIE.Platform%3DAndroid&amp;hl=hu">Google Fotók súgó</a></p>
+<h2 id="4-f-jlszint-tiszt-t-s-exiftool-seg-ts-g-vel-k-pi-n">4. Fájlszintű tisztítás ExifTool segítségével, kópián</h2>
+<p>Az alkalmazás beállításai csak bizonyos megosztásokra vagy az alkalmazásban megjelenített helyre hatnak. A fájlban lévő címkék eltávolításához kópián dolgozó metaadat-szerkesztőt vagy parancssori eszközt használj. Az ExifTool a hivatalos telepítési útmutató szerint telepíthető. <a href="https://exiftool.org/install.html">ExifTool telepítési útmutató</a></p>
+<h3 id="el-sz-r-vizsg-ld-meg-a-f-jlt">Először vizsgáld meg a fájlt</h3>
+<pre><code language="text">exiftool -a -G1 -s photo.jpg
+exiftool -a -gps:all photo.jpg</code></pre>
+<p><code>photo.jpg</code> helyére a saját fájlod elérési útját írd; ha az út szóközt tartalmaz, tedd az egészet idézőjelek közé, például <code>&quot;/Users/nev/Kopiak/photo one.jpg&quot;</code>. Ezek a parancsok csak olvassák a fájlt, nem módosítják. A <code>-a</code> az azonos nevű címkéket is megjeleníti, a <code>-G1</code> a csoportnevet adja hozzá, a <code>-s</code> rövid címkeneveket használ. A <code>-gps:all</code> csak a GPS-csoportot listázza; ha üres az eredmény, attól még lehet helyadat például az XMP egy másik csoportjában, ezért a teljes listát is nézd meg. <a href="https://exiftool.org/exiftool_pod.html">ExifTool parancsdokumentáció</a> · <a href="https://exiftool.org/TagNames/GPS.html">ExifTool GPS-címkék</a> · <a href="https://exiftool.org/TagNames/XMP.html">ExifTool XMP-címkék</a></p>
+<h3 id="minden-metaadat-elt-vol-t-sa-a-k-pi-r-l">Minden metaadat eltávolítása a kópiáról</h3>
+<pre><code language="text">exiftool -ext jpg -all= --icc_profile:all -tagsfromfile @ -colorspacetags "Photo Copies"</code></pre>
+<p>A <code>&quot;Photo Copies&quot;</code> helyére a kópiákat tartalmazó mappa elérési útját írd. A példa a <code>.jpg</code> és <code>.JPG</code> kiterjesztésű fájlokat dolgozza fel, a <code>.jpeg</code> fájlokat kihagyja. Ha a mappában csak <code>.jpeg</code> fájl van, a parancs ezt írja ki: <code>0 image files read</code>, és nem nyúl a fájlhoz; ilyenkor az illeszkedő kiterjesztést vagy a formátumra szabott megoldást külön teszteld. A <code>-all=</code> alapvetően minden metaadatot töröl; a <code>--icc_profile:all</code> megőrzi az ICC-profilt, a <code>-tagsfromfile @ -colorspacetags</code> pedig visszamásolja az EXIF színtércímkéit. A parancs alapértelmezés szerint <code>_original</code> utótaggal megőrzi a korábbi fájlokat. Ha egy fájlból hiányoznak a színtércímkék, <code>No writable tags set</code> figyelmeztetés jelenhet meg; ettől még ellenőrizd az eredményt.</p>
+<p>Az ICC-kapcsolók nélkül futtatott <code>exiftool -all=</code> törölheti az ICC-profilt, és az ExifTool figyelmeztet arra, hogy a színek megjelenése sérülhet. A széles tisztítás az <code>Orientation</code> címkét is eltávolítja, ezért az elforgatott fotó rossz irányban jelenhet meg. Ne az eredetit módosítsd: dolgozz kópián, majd nyisd meg a kész fájlt, és ellenőrizd az irányát és a színeit. A HEIC, a RAW és más formátumok esetében formátumspecifikus munkafolyamat szükséges; ne feltételezd, hogy ez a parancs minden formátumon ugyanígy működik. <a href="https://exiftool.org/faq.html">ExifTool FAQ</a></p>
+<h2 id="5-az-eredm-ny-ellen-rz-se-megoszt-s-el-tt">5. Az eredmény ellenőrzése megosztás előtt</h2>
+<p>Azt a kópiát ellenőrizd, amelyet elküldesz, ne az eredetit és ne az <code>_original</code> biztonsági példányt.</p>
+<pre><code language="text">exiftool -a -G1 -s photo.jpg
+exiftool -a -gps:all photo.jpg</code></pre>
+<p>Ha a GPS-lekérdezés üres, a teljes listában nézd meg az <code>XMP-exif</code>, a <code>Composite</code> és az egyéb csoportokat is. Ezután ellenőrizd a következőket:</p>
+<ul>
+<li><strong>Helyadatokat tartalmazó címkék:</strong> maradt-e helyadat a GPS- vagy más csoportokban?
+</li>
+<li><strong>Irány:</strong> a fotó álló helyzetben és megfelelő irányban jelenik meg?
+</li>
+<li><strong>Színek:</strong> az ICC-profil vagy a színtér változása elrontotta-e a képet?
+</li>
+<li><strong>Fájl:</strong> megnyílik-e, és a küldeni kívánt formátumú-e?
+</li>
+<li><strong>Kép:</strong> láthatók-e még helyre utaló nyomok, például táblák, épületek vagy tükröződések?
+</li>
+</ul>
+<h2 id="6-gyakori-hib-k">6. Gyakori hibák</h2>
+<ul>
+<li><strong>Az eredeti fájl módosítása:</strong> előbb készíts kópiát, és az ellenőrzés végéig őrizd meg az eredetit.
+</li>
+<li><strong>Az alkalmazás képernyőjére hagyatkozás:</strong> hiába nem látszik hely a Fotók appban, a fájlban maradhat címke.
+</li>
+<li><strong>Csak a GPS-lista ellenőrzése:</strong> helyadat más csoportban, például XMP-ben is lehet.
+</li>
+<li><strong>A  SAFE0  fájlok kihagyása:</strong> a <code>-ext jpg</code> kiterjesztésszűrő nem dolgozza fel a <code>.jpeg</code> fájlokat.
+</li>
+<li><strong>Az irány és a színek ellenőrzésének elhagyása:</strong> a széles tisztítás érintheti az <code>Orientation</code> címkét és az ICC-profilt.
+</li>
+<li><strong>A metaadattörlés összetévesztése az anonimitással:</strong> a képen látható részletek a helyükön maradnak.
+</li>
+</ul>
+<p>Összegzésként először döntsd el, milyen adatokat szeretnél eltávolítani. Vedd figyelembe, hogy az alkalmazás beállításai csak a saját hatókörükben működnek; fájlszintű munka esetén pedig mindig kópián dolgozz, és ellenőrizd az eredményt.</p>
+
+            <p class="article-disclaimer">A lépéseket a hivatalos ExifTool-, Apple- és Google-dokumentációval 2026-12-23-án ellenőriztük. A menünevek, a választható lehetőségek és az eszközök működése az operációs rendszertől, az alkalmazás verziójától, a fájlformátumtól és a készüléktől függően változhatnak. A metaadat-törlés nem garantál teljes anonimitást; a képen látható részletek megmaradhatnak. Fontos fájloknál előbb készíts kópiát, és ellenőrizd az eredményt.</p>
+
+        </article>
+    </section>
+
+
+
+
+
+
+
+</main>
+
+<footer>
+    <span>© 2026 Mehmet Ş. Taşkesen</span>
+    <nav aria-label="Jogi információk">
+        <a href="/privacy/">Adatvédelem</a>
+        <a href="/support/">Támogatás</a>
+    </nav>
+</footer>
+
+</body>
+</html>
