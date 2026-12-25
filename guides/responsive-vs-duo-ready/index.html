@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responsive Isn’t the Same as Duo-Ready | Mehmet Ş. Taşkesen</title>
+
+    <meta
+        name="description"
+        content="A responsive app can look right in two screenshots and still break during a device transition. What protecting the user’s work, not just the interface, means when adapting to iPhone Duo."
+    >
+
+    <link rel="canonical" href="https://mehmeet.com/guides/responsive-vs-duo-ready/">
+
+    <link rel="alternate" hreflang="en" href="https://mehmeet.com/guides/responsive-vs-duo-ready/">
+    <link rel="alternate" hreflang="x-default" href="https://mehmeet.com/guides/responsive-vs-duo-ready/">
+    <link rel="alternate" hreflang="tr" href="https://mehmeet.com/tr/guides/responsive-olmak-ve-duo-uyumlulugu/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+    <meta property="og:title" content="Responsive Isn’t the Same as Duo-Ready">
+    <meta property="og:description" content="A responsive app can look right in two screenshots and still break during a device transition. What protecting the user’s work, not just the interface, means when adapting to iPhone Duo.">
+    <meta property="og:url" content="https://mehmeet.com/guides/responsive-vs-duo-ready/">
+        <meta property="og:image" content="https://mehmeet.com/images/guides/responsive-vs-duo-ready/hero.webp">
+    <meta property="og:image:alt" content="Two phone screens show the Knot Zero puzzle game with the same connected-node puzzle adapted to a narrow screen and a wider unfolded screen.">
+    <meta property="og:image:width" content="720">
+    <meta property="og:image:height" content="480">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Responsive Isn’t the Same as Duo-Ready">
+    <meta name="twitter:description" content="A responsive app can look right in two screenshots and still break during a device transition. What protecting the user’s work, not just the interface, means when adapting to iPhone Duo.">
+        <meta name="twitter:image" content="https://mehmeet.com/images/guides/responsive-vs-duo-ready/hero.webp">
+    <meta name="twitter:image:alt" content="Two phone screens show the Knot Zero puzzle game with the same connected-node puzzle adapted to a narrow screen and a wider unfolded screen.">
+
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/guides/article.css">
+    <link rel="stylesheet" href="/guides/product-promo.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png">
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Responsive Isn’t the Same as Duo-Ready",
+      "description": "A responsive app can look right in two screenshots and still break during a device transition. What protecting the user’s work, not just the interface, means when adapting to iPhone Duo.",
+      "author": {
+        "@type": "Person",
+        "name": "Mehmet Ş. Taşkesen"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mehmet Ş. Taşkesen",
+        "url": "https://mehmeet.com/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mehmeet.com/guides/responsive-vs-duo-ready/"
+      },
+      "datePublished": "2026-12-25",
+      "image": "https://mehmeet.com/images/guides/responsive-vs-duo-ready/hero.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mehmeet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides \u0026 Articles",
+          "item": "https://mehmeet.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Responsive Isn’t the Same as Duo-Ready",
+          "item": "https://mehmeet.com/guides/responsive-vs-duo-ready/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+
+<body class="editorial-page">
+
+<main class="container legal-page article-page">
+
+    <header class="legal-header">
+
+        <a href="/" class="back-link">← Home</a>
+
+        <a href="/guides/" class="back-link">← Guides &amp; Articles</a>
+
+
+        <span class="article-category">Independent App Development</span>
+
+        <h1>Responsive Isn’t the Same as Duo-Ready</h1>
+
+
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-25">2026-12-25</time> · 6 min read</p>
+    </header>
+
+    <nav class="article-toc" aria-label="Table of contents"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#looking-right-in-two-screenshots-isn-t-enough">Looking right in two screenshots isn’t enough</a></li><li class="toc-level-2"><a href="#preserve-the-work-not-just-the-interface">Preserve the work, not just the interface</a></li><li class="toc-level-2"><a href="#more-screen-doesn-t-mean-bigger-everything">More screen doesn’t mean bigger everything</a></li><li class="toc-level-2"><a href="#puzzleo-raised-a-different-question">Puzzleo raised a different question</a></li><li class="toc-level-2"><a href="#the-approach-i-ll-use-next-time">The approach I’ll use next time</a></li><li class="toc-level-2"><a href="#swiftui-helps-but-it-doesn-t-make-the-decisions-for-us">SwiftUI helps, but it doesn’t make the decisions for us</a></li></ul></nav>
+
+    <figure class="article-hero"><img src="/images/guides/responsive-vs-duo-ready/hero.webp" alt="Two phone screens show the Knot Zero puzzle game with the same connected-node puzzle adapted to a narrow screen and a wider unfolded screen." width="720" height="480" loading="eager" fetchpriority="high" decoding="async"><figcaption>Knot Zero on the iPhone Duo simulator. Same app, same puzzle, different geometry.</figcaption></figure>
+
+    <section class="article-content">
+
+        <article>
+
+            <p>Knot Zero on the iPhone Duo simulator. Same app, same puzzle, different geometry.</p>
+<p>When Apple introduced iPhone Duo, I assumed one part of the transition would be relatively straightforward for my existing apps.</p>
+<p>Most of them are built with SwiftUI. Their interfaces already adapt to different screen sizes, and I’ve spent plenty of time making sure they don’t depend on one specific iPhone geometry. So I expected supporting Duo to be mostly a matter of checking the layouts, fixing a few edge cases, and perhaps making better use of the extra space.</p>
+<p>Then I downloaded the Xcode 27.1 beta and actually started testing one of my apps in the Duo simulator.</p>
+<p>It didn’t take long to realize that I had been thinking about the problem in the wrong way.</p>
+<h2 id="looking-right-in-two-screenshots-isn-t-enough">Looking right in two screenshots isn’t enough</h2>
+<p>The first app I tested seriously was Knot Zero, a puzzle game where you move connected nodes around until none of the lines cross.</p>
+<p>At first, things looked encouraging. The game could fit on the compact screen. Open the device and it could fit on the wider screen too.</p>
+<p>If I had taken one screenshot in each configuration, I might have concluded that the app was already responsive enough.</p>
+<p>The problems appeared when I started doing what an actual user would do: <strong>open the device, close it, continue playing, and open it again.</strong></p>
+<p>The board would resize, but some of the puzzle state still belonged to the previous coordinate space. In one configuration everything could look fine, while after another transition the nodes might become clustered around the center or move too close to an edge.</p>
+<p>That was the first important lesson for me.</p>
+<p>A UI can work at width A and work at width B without actually working correctly when the device moves from A to B.</p>
+<p>With a device like Duo, the transition itself is part of the experience.</p>
+<h2 id="preserve-the-work-not-just-the-interface">Preserve the work, not just the interface</h2>
+<p>There was an obvious shortcut for a puzzle game: recreate the board whenever the geometry changed.</p>
+<p>Visually, that would solve a lot of problems.</p>
+<p>It would also be wrong.</p>
+<p>If someone has spent time untangling a puzzle, opening the device shouldn’t silently give them a new puzzle. The interface has changed, but the user’s work hasn’t.</p>
+<p>So the problem wasn’t simply how to redraw the board at a different size. The existing puzzle state had to survive the transition and be mapped correctly into its new space.</p>
+<p>This distinction seems obvious once you see it, but I think it applies well beyond games.</p>
+<p>If someone is editing a photo, drawing something, filling in a form, reading a document or working on a task, changing the physical configuration of the device shouldn’t unexpectedly reset what they were doing.</p>
+<p>The layout is allowed to change.</p>
+<p>The user’s work usually isn’t.</p>
+<h2 id="more-screen-doesn-t-mean-bigger-everything">More screen doesn’t mean bigger everything</h2>
+<p>Then I made another mistake.</p>
+<p>Once the app had more room, my first instinct was to use it. Bigger text, larger controls, more padding, more space between elements.</p>
+<p>Technically, it worked.</p>
+<p>It just didn’t necessarily look better.</p>
+<p>A larger surface doesn’t automatically mean every part of the interface should become larger. Sometimes the better solution is to keep the content at a comfortable width and simply give it more room around it.</p>
+<p>On one of the screens, constraining the content width and centering it produced a much better result than scaling the whole interface up.</p>
+<p>That changed another assumption I had brought into the process:</p>
+<p><strong>Extra space is an opportunity, not an obligation.</strong></p>
+<p>You don’t have to fill every available pixel simply because the device gives it to you.</p>
+<h2 id="puzzleo-raised-a-different-question">Puzzleo raised a different question</h2>
+<p>I started seeing the same broader issue while thinking about another of my apps, Puzzleo.</p>
+<p>A jigsaw puzzle app has a very different relationship with screen space. Extra room can genuinely be useful there: the artwork, puzzle area and controls can potentially have more room to breathe.</p>
+<p>But that still doesn’t mean the answer is simply to stretch the existing phone interface.</p>
+<p>The more interesting question becomes what the larger surface should be used <em>for</em>.</p>
+<p>Should the puzzle itself get more room? Should controls move away from the working area? Should information that previously competed for space remain visible? Does the wider configuration allow a better relationship between the artwork and the puzzle?</p>
+<p>Those aren’t really responsive-layout questions anymore.</p>
+<p>They’re product questions.</p>
+<p>And that may be the most interesting thing about Duo for me. At some point, supporting the device stops being about preventing your existing interface from breaking and starts becoming a question of whether the new form factor enables a better version of the experience.</p>
+<h2 id="the-approach-i-ll-use-next-time">The approach I’ll use next time</h2>
+<p>After working through these examples, I now have a much simpler mental checklist for the next app I adapt to Duo.</p>
+<p><strong>First, run the existing app and see where it actually breaks.</strong> I don’t want to redesign anything based purely on assumptions.</p>
+<p><strong>Don’t just test open and closed.</strong> Open it, close it, keep using it, and open it again. Some of the most interesting problems only appear during transitions.</p>
+<p><strong>A bigger screen doesn’t mean bigger text and bigger buttons.</strong> Sometimes the right answer is simply more breathing room or a sensible maximum content width.</p>
+<p><strong>Don’t fill space just because it’s available.</strong> Extra space should have a reason to exist in the design.</p>
+<p><strong>Protect what the user is doing.</strong> Opening or closing the device shouldn’t unexpectedly destroy progress, context or state.</p>
+<p>And finally, <strong>make it work correctly before trying to make it special.</strong> Adapting an existing app to Duo and designing something that genuinely takes advantage of Duo are two different stages.</p>
+<p>I think that last distinction will matter.</p>
+<h2 id="swiftui-helps-but-it-doesn-t-make-the-decisions-for-us">SwiftUI helps, but it doesn’t make the decisions for us</h2>
+<p>None of this means SwiftUI isn’t useful for Duo. Quite the opposite. Flexible layouts, adaptive views and SwiftUI’s general approach to describing interfaces give us a very good starting point.</p>
+<p>But the framework can’t decide what your app should become when the available surface changes.</p>
+<p>It can’t know whether a game board should grow, whether controls should move, whether content should remain constrained, or whether the extra space should introduce an entirely new interaction.</p>
+<p>Those decisions still belong to us.</p>
+<p>Before testing on the actual Duo simulator, I thought having a responsive SwiftUI app meant I was already most of the way there.</p>
+<p>Now I’d put it differently:</p>
+<p><strong>Responsive is a good starting point. It isn’t the same as being Duo-ready.</strong></p>
+<p>And if you already have an app you expect to support on Duo, I wouldn’t wait until the last minute to find out which one you have.</p>
+<p>Originally published on <a href="https://medium.com/@mehmeetapps/responsive-isnt-the-same-as-duo-ready-4d768953d1b9">Medium</a> on 2026-09-29.</p>
+
+
+        </article>
+    </section>
+
+
+
+
+
+
+
+</main>
+
+<footer>
+    <span>© 2026 Mehmet Ş. Taşkesen</span>
+    <nav aria-label="Legal">
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+    </nav>
+</footer>
+
+</body>
+</html>

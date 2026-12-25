@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Xcode 27 Is Here. Device Hub Is the First Thing I Wanted to Try. | Mehmet Ş. Taşkesen</title>
+
+    <meta
+        name="description"
+        content="Xcode 27’s Device Hub brings device management and testing together in a unified workspace. Early impressions from a developer who moves between many simulators and devices."
+    >
+
+    <link rel="canonical" href="https://mehmeet.com/guides/xcode-27-device-hub/">
+
+    <link rel="alternate" hreflang="en" href="https://mehmeet.com/guides/xcode-27-device-hub/">
+    <link rel="alternate" hreflang="x-default" href="https://mehmeet.com/guides/xcode-27-device-hub/">
+    <link rel="alternate" hreflang="tr" href="https://mehmeet.com/tr/guides/xcode-27-device-hub-tr/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+    <meta property="og:title" content="Xcode 27 Is Here. Device Hub Is the First Thing I Wanted to Try.">
+    <meta property="og:description" content="Xcode 27’s Device Hub brings device management and testing together in a unified workspace. Early impressions from a developer who moves between many simulators and devices.">
+    <meta property="og:url" content="https://mehmeet.com/guides/xcode-27-device-hub/">
+        <meta property="og:image" content="https://mehmeet.com/images/guides/xcode-27-device-hub/hero.webp">
+    <meta property="og:image:alt" content="A MacBook showing a Workouts device preview in Xcode next to an iPhone on a stand displaying the same Workouts screen, with a WWDC26 logo in the corner.">
+    <meta property="og:image:width" content="720">
+    <meta property="og:image:height" content="405">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Xcode 27 Is Here. Device Hub Is the First Thing I Wanted to Try.">
+    <meta name="twitter:description" content="Xcode 27’s Device Hub brings device management and testing together in a unified workspace. Early impressions from a developer who moves between many simulators and devices.">
+        <meta name="twitter:image" content="https://mehmeet.com/images/guides/xcode-27-device-hub/hero.webp">
+    <meta name="twitter:image:alt" content="A MacBook showing a Workouts device preview in Xcode next to an iPhone on a stand displaying the same Workouts screen, with a WWDC26 logo in the corner.">
+
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/guides/article.css">
+    <link rel="stylesheet" href="/guides/product-promo.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png">
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Xcode 27 Is Here. Device Hub Is the First Thing I Wanted to Try.",
+      "description": "Xcode 27’s Device Hub brings device management and testing together in a unified workspace. Early impressions from a developer who moves between many simulators and devices.",
+      "author": {
+        "@type": "Person",
+        "name": "Mehmet Ş. Taşkesen"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mehmet Ş. Taşkesen",
+        "url": "https://mehmeet.com/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mehmeet.com/guides/xcode-27-device-hub/"
+      },
+      "datePublished": "2026-12-25",
+      "image": "https://mehmeet.com/images/guides/xcode-27-device-hub/hero.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mehmeet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides \u0026 Articles",
+          "item": "https://mehmeet.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Xcode 27 Is Here. Device Hub Is the First Thing I Wanted to Try.",
+          "item": "https://mehmeet.com/guides/xcode-27-device-hub/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+
+<body class="editorial-page">
+
+<main class="container legal-page article-page">
+
+    <header class="legal-header">
+
+        <a href="/" class="back-link">← Home</a>
+
+        <a href="/guides/" class="back-link">← Guides &amp; Articles</a>
+
+
+        <span class="article-category">Independent App Development</span>
+
+        <h1>Xcode 27 Is Here. Device Hub Is the First Thing I Wanted to Try.</h1>
+
+
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-25">2026-12-25</time> · 3 min read</p>
+    </header>
+
+
+    <figure class="article-hero"><img src="/images/guides/xcode-27-device-hub/hero.webp" alt="A MacBook showing a Workouts device preview in Xcode next to an iPhone on a stand displaying the same Workouts screen, with a WWDC26 logo in the corner." width="720" height="405" loading="eager" fetchpriority="high" decoding="async"><figcaption>Device Hub in Xcode 27.</figcaption><p class="figure-attribution">Image: Apple</p></figure>
+
+    <section class="article-content">
+
+        <article>
+
+            <p>Device Hub in Xcode 27. Image: Apple</p>
+<p>Xcode 27 has just arrived, and one of the first things I wanted to spend some time with was Device Hub.</p>
+<p>It probably isn’t the biggest headline in this Xcode release. There are much more obvious things to talk about, especially around AI-assisted development. But as someone who regularly moves between different apps, simulators, devices and configurations, Device Hub may end up being one of the changes I interact with most often.</p>
+<p>Apple describes Device Hub as the new home for working with both simulated and physical devices. It brings device management and testing together in a unified workspace. When you run an app on a simulator from Xcode, Device Hub can appear in a compact mode that looks familiar, but expanding it reveals much more of what Apple is trying to do with it.</p>
+<p>You can manage simulators and paired physical devices from the same interface, change properties of the simulated environment and test how an app reacts to different system conditions. Appearance, Liquid Glass, text size, accessibility-related settings, location, orientation and other options can be changed from Device Hub. The simulator can also be resized dynamically, which is especially useful now that adaptive layouts have become even more important across Apple’s platforms.</p>
+<p>None of these things sound revolutionary on their own. What I like is the direction.</p>
+<p>Testing an iOS app has gradually become less about launching it on one or two fixed iPhone simulators. We have different screen sizes, accessibility configurations, appearances, iPad layouts, iPhone Mirroring and now new form factors such as iPhone Duo. Having one place where more of these conditions can be changed quickly makes sense.</p>
+<p>There is one thing I’d particularly like to see Device Hub make easier: <strong>localization testing</strong>.</p>
+<p>I maintain apps with multiple localizations, so switching between languages, regions and locale-related configurations is a normal part of development. Right now, Device Hub exposes a useful collection of environment controls, but I’d like language, region and related localization settings to become just as easy to switch from the same interface.</p>
+<p>Imagine selecting an app and quickly moving through English, German, Japanese, Turkish or an RTL language while also changing text size and appearance, without repeatedly going into the simulated device’s Settings.</p>
+<p>That would turn Device Hub into something more than a replacement for Simulator for me. It could become a practical testing dashboard.</p>
+<p>There is another reason the timing is interesting. With iPhone Duo, developers will soon be dealing with an iPhone that can move through different physical configurations. Apple says Xcode 27.1 will provide the iPhone Duo simulator through Device Hub, including controls for opening, closing, rotating and folding the device.</p>
+<p>I wrote recently about whether Duo should be treated simply as another iPhone or as a new app surface. Device Hub looks like one of the places where we’ll actually get to answer that question by building and testing things.</p>
+<p>I’m still exploring Xcode 27, so these are early impressions rather than a review. But Device Hub already feels like one of those changes that may look relatively small in a release announcement and become much more important through everyday use.</p>
+<p>I’m curious to see where Apple takes it next.</p>
+<p>Originally published on <a href="https://medium.com/@mehmeetapps/xcode-27-is-here-device-hub-is-the-first-thing-i-wanted-to-try-52ee5b85e5ab">Medium</a> on 2026-09-16.</p>
+
+
+        </article>
+    </section>
+
+
+
+
+
+
+
+</main>
+
+<footer>
+    <span>© 2026 Mehmet Ş. Taşkesen</span>
+    <nav aria-label="Legal">
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+    </nav>
+</footer>
+
+</body>
+</html>
