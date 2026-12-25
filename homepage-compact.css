@@ -318,13 +318,12 @@
     margin-bottom: 6px;
 }
 
-/* Moderate reduction before Upcoming Apps and Experience only */
-
-section:nth-of-type(2) {
-    margin-top: 8px;
-}
-
-section:nth-of-type(3) {
+/* Moderate reduction before Upcoming Apps and Experience only. */
+/* Positional nth-of-type selectors are replaced with semantic classes so
+   inserting an English-only Free Web Tools section does not shift spacing
+   onto the wrong sections. */
+section.apps-upcoming,
+section.experience {
     margin-top: 8px;
 }
 
@@ -459,8 +458,8 @@ footer nav {
         margin-bottom: 44px;
     }
 
-    section:nth-of-type(2),
-    section:nth-of-type(3) {
+    section.apps-upcoming,
+    section.experience {
         margin-top: 8px;
     }
 

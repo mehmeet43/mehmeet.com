@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="View camera settings, capture time, and GPS coordinates in JPEG photos. This free EXIF viewer reads files locally in your browser without uploading them.">
+  <title>Free Online EXIF Viewer for JPEG Photos | Mehmeet</title>
+  <link rel="canonical" href="https://mehmeet.com/tools/exif-viewer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Online EXIF Viewer for JPEG Photos | Mehmeet">
+  <meta property="og:description" content="View camera settings, capture time, and GPS coordinates in JPEG photos. This free EXIF viewer reads files locally in your browser without uploading them.">
+  <meta property="og:url" content="https://mehmeet.com/tools/exif-viewer/">
+  <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+  <meta property="og:image" content="https://mehmeet.com/favicon/favicon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Mehmeet site icon">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <main id="main" class="shell" tabindex="-1">
+    <nav class="tool-nav" aria-label="Website">
+      <a href="/">Home</a>
+      <a href="/tools/">Tools</a>
+    </nav>
+    <header class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">EXIF Viewer</h1>
+      <p class="intro-text">Read the metadata stored inside a JPEG — camera, exposure, date, and location — without uploading the photo.</p>
+    </header>
+
+    <section id="empty-state" class="empty-state" aria-labelledby="select-heading">
+      <h2 id="select-heading" class="visually-hidden">Choose a JPEG image</h2>
+      <div id="drop-zone" class="drop-zone">
+        <div class="drop-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V4"/>
+            <path d="m7.5 8.5 4.5-4.5 4.5 4.5"/>
+            <path d="M5 15.5v2.2A1.8 1.8 0 0 0 6.8 19.5h10.4a1.8 1.8 0 0 0 1.8-1.8v-2.2"/>
+          </svg>
+        </div>
+        <p class="drop-title">Drop a JPEG here</p>
+        <input id="file-input" class="visually-hidden" type="file" accept=".jpg,.jpeg,image/jpeg" tabindex="-1" aria-hidden="true">
+        <button id="choose-button" class="button button-primary" type="button">Choose JPEG</button>
+        <p class="drop-meta">JPEG only · maximum 25 MiB</p>
+        <p class="privacy-note">Processed locally on your device. Your photo is never uploaded.</p>
+      </div>
+    </section>
+
+    <p id="selection-error" class="error-text" hidden></p>
+
+    <section id="selected-state" class="selected-state" aria-label="Selected photo" hidden>
+      <div id="selected-toolbar" class="selected-toolbar" aria-labelledby="toolbar-heading">
+        <h2 id="toolbar-heading" class="visually-hidden">Selected photo and actions</h2>
+        <div class="selected-file">
+          <span class="selected-file-label">Selected photo</span>
+          <span class="selected-file-meta">
+            <span id="toolbar-filename" class="selected-filename"></span>
+            <span id="toolbar-filesize" class="selected-filesize"></span>
+          </span>
+        </div>
+        <div class="toolbar-actions">
+          <button id="change-button" class="button button-secondary" type="button">Change photo</button>
+          <button id="clear-button" class="button button-quiet" type="button">Clear</button>
+        </div>
+      </div>
+
+      <section id="viewer" class="viewer" aria-labelledby="viewer-heading">
+        <h2 id="viewer-heading" class="visually-hidden">Selected image</h2>
+        <div id="results-content" class="results-content">
+          <div class="viewer-overview">
+            <div class="preview-column">
+              <section class="preview-card" aria-labelledby="preview-heading">
+                <h2 id="preview-heading">Preview</h2>
+                <div class="preview-frame">
+                  <p id="preview-empty" class="preview-message" role="status">Preparing preview…</p>
+                  <img id="preview-image" alt="" hidden>
+                </div>
+                <p id="preview-dimensions" class="fine-print" hidden></p>
+              </section>
+              <div id="gps-content"></div>
+            </div>
+
+            <div class="summary-column">
+              <div id="summary-content" class="summary-content"></div>
+              <button id="retry-parse" class="button button-secondary retry-button" type="button" aria-controls="summary-content gps-content metadata-details" hidden>Retry metadata parsing</button>
+            </div>
+          </div>
+          <div id="metadata-details" class="metadata-details"></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="viewer-guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">About EXIF Viewer</h2>
+      <div class="guide-copy">
+        <h3 id="how-to-view-exif">How to view EXIF metadata</h3>
+        <p>Choose JPEG above or drop a JPEG onto the viewer. If you’re checking a photo before sharing it, choose the exact copy you’ll send. Review the camera and capture settings, then open <strong>All EXIF metadata</strong> for the supported tags found in the file. See the <a href="https://mehmeet.com/guides/exif-checker-online/">guide to reading EXIF results</a> for examples.</p>
+
+        <h3 id="camera-and-exposure">What does EXIF metadata contain?</h3>
+        <p>EXIF can record the camera and lens, original capture time, and exposure settings such as ISO, aperture, shutter speed, and focal length. The summary shows available values directly. The original capture time comes from the photo’s metadata. The file modification time is listed separately under <strong>Detailed file information</strong>.</p>
+
+        <h3 id="photo-gps">How to check photo GPS coordinates</h3>
+        <p>Look under <strong>GPS location</strong> for latitude and longitude, and altitude when it can be validated. Coordinates may be approximate. A partial result means the viewer could read some location information without establishing a complete position. Location or identifying data may still be present when no GPS result appears.</p>
+
+        <h3 id="missing-exif">Why do some photos show no readable EXIF?</h3>
+        <p>A camera or editing app may omit tags, and an export or a copy from a messaging service may strip them. A JPEG can still display normally when it has no readable EXIF. A parsing error is reported separately from an empty result.</p>
+
+        <h3 id="file-limits">File limits and local processing</h3>
+        <p>The viewer reads JPEG files up to 25 MiB. PNG, HEIC, and other formats are unsupported. The preview is limited to 40 megapixels (40,000,000 pixels) and supported JPEG structures. Metadata parsing can succeed even when the preview is unavailable. The browser reads your file on this device without uploading it.</p>
+
+        <h3 id="inspection-and-removal">Can I remove metadata here?</h3>
+        <p>This viewer inspects the file and leaves it untouched. To prepare a copy for sharing, follow the <a href="https://mehmeet.com/guides/how-to-remove-location-data-from-photos/">guide to removing location data from photos</a>. <a href="https://mehmeet.com/apps/pixtweak/">PixTweak</a> is a separate photo editor for iPhone and iPad with an EXIF removal option.</p>
+      </div>
+
+      <details class="disclosure info-section">
+        <summary>Privacy and technical limitations</summary>
+        <div class="info-grid">
+          <div class="info-block">
+            <h3>Private by design</h3>
+            <p>No upload, server processing, account, database, advertising, analytics, or paid API is used by this page. The JPEG is read locally, previewed with a temporary browser object URL, and parsed in a local Web Worker. Parsed values are displayed as text, never as HTML.</p>
+          </div>
+          <div class="info-block">
+            <h3>JPEG scope</h3>
+            <p>This viewer reads supported EXIF, GPS, JFIF, and JPEG header fields. Some files expose raw MakerNote or thumbnail-related tags. Those entries identify fields reported by the parser. Decoding proprietary MakerNote structures or extracting embedded thumbnail images is outside the viewer’s scope. XMP, IPTC, ICC profiles, Photoshop, MPF, composite tags, and non-JPEG formats are also outside its scope.</p>
+          </div>
+          <div class="info-block">
+            <h3>Reading results</h3>
+            <p>Preview decoding and metadata parsing work independently. Location or identifying information may still exist in fields the viewer does not read. The technical lists show the tags returned by the supported parser, subject to its display limits.</p>
+          </div>
+          <div class="info-block">
+            <h3>Your environment</h3>
+            <p>No external map, geocoding, or coordinate lookup request is made, and coordinates are shown as text only. Browser extensions, operating-system sync, and network inspection are outside this page's control.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>EXIF Viewer — local JPEG inspection</span>
+      <nav class="tool-nav" aria-label="Footer">
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+        <a href="./vendor/exifreader/source.html">ExifReader license and source</a>
+      </nav>
+    </div>
+  </footer>
+
+  <p id="live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <noscript><p class="shell error-text">JavaScript is required to inspect image metadata locally in your browser.</p></noscript>
+  <script data-cfasync="false" type="module" src="./app.js"></script>
+</body>
+</html>

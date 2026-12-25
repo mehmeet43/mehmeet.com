@@ -56,7 +56,8 @@
         "@type": "WebPage",
         "@id": "https://mehmeet.com/guides/how-to-remove-location-data-from-photos/"
       },
-      "datePublished": "2026-12-23"
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -103,7 +104,7 @@
 
         <p class="article-subtitle">Choose the right removal method for sharing, app-managed locations, and embedded metadata.</p>
 
-        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-23">2026-12-23</time> · 4 min read</p>
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-23">2026-12-23</time> · Updated <time datetime="2026-12-25">2026-12-25</time> · 4 min read</p>
     </header>
 
     <nav class="article-toc" aria-label="Table of contents"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#pick-the-right-removal-method">Pick the right removal method</a></li><li class="toc-level-2"><a href="#where-a-photo-s-location-can-live">Where a photo’s location can live</a></li><li class="toc-level-2"><a href="#advanced-workflow-for-a-jpeg-copy">Advanced workflow for a JPEG copy</a></li><li class="toc-level-2"><a href="#how-to-check-that-location-data-is-gone">How to check that location data is gone</a></li><li class="toc-level-2"><a href="#preventing-future-photos-from-recording-location">Preventing future photos from recording location</a></li></ul></nav>
@@ -142,6 +143,7 @@
 <p>Check the exact file you will attach or upload. A Photos details screen can show whether the app displays a place. To inspect the file itself, read its tags with ExifTool:</p>
 <pre><code language="text">exiftool -a -G1 -s photo.jpg</code></pre>
 <p>Look for GPS coordinates and other location fields across the groups shown. A blank map or the absence of one GPS tag is only a partial check. Review the image itself for visible clues. <a href="https://exiftool.org/faq.html#Q3">ExifTool FAQ</a></p>
+<p>If the file is a JPEG and you want to check its stored tags locally in the browser, you can <a href="https://mehmeet.com/tools/exif-viewer/">inspect JPEG metadata with the EXIF Viewer</a>. It only displays metadata; it does not remove location data or make an image safe to share.</p>
 <h2 id="preventing-future-photos-from-recording-location">Preventing future photos from recording location</h2>
 <p>On iPhone, set the Camera permission to <strong>Never</strong> under <strong>Settings &gt; Privacy &amp; Security &gt; Location Services</strong>. On Android, turn off the location toggle in your Camera app. Examples include <strong>Save location</strong> and <strong>Location tags</strong>, depending on the manufacturer. These settings apply to future captures. If Google Photos is estimating places, it has a separate <strong>Estimate missing locations</strong> setting. Turning that off leaves earlier estimates in place. <a href="https://support.apple.com/en-us/guide/personal-safety/ips0d7a5df82/web">Apple Personal Safety Guide</a> · <a href="https://support.google.com/photos/answer/9921876?hl=en">Google camera settings</a></p>
 

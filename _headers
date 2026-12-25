@@ -1,0 +1,23 @@
+# Shared headers for the Viewer and its unversioned assets.
+/tools/exif-viewer/*
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/tools/exif-viewer/
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/tools/exif-viewer/worker/parse-worker.js
+  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'
+
+/tools/exif-viewer/vendor/exifreader/LICENSE
+  Content-Type: text/plain; charset=utf-8
+
+/tools/
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'none'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+

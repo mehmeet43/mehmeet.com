@@ -56,7 +56,8 @@
         "@type": "WebPage",
         "@id": "https://mehmeet.com/guides/how-to-remove-photo-metadata-on-mac/"
       },
-      "datePublished": "2026-12-23"
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -103,7 +104,7 @@
 
         <p class="article-subtitle">Remove EXIF and location data from a copy of a photo, then verify the file you will share</p>
 
-        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-23">2026-12-23</time> · 6 min read</p>
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-23">2026-12-23</time> · Updated <time datetime="2026-12-25">2026-12-25</time> · 6 min read</p>
     </header>
 
     <nav class="article-toc" aria-label="Table of contents"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#1-what-quot-metadata-quot-includes">1. What &quot;metadata&quot; includes</a></li><li class="toc-level-2"><a href="#2-inspect-the-file-before-changing-it">2. Inspect the file before changing it</a></li><li class="toc-level-2"><a href="#3-remove-metadata-from-a-copy">3. Remove metadata from a copy</a></li><li class="toc-level-3"><a href="#option-a-a-metadata-editor-or-export-setting">Option A: a metadata editor or export setting</a></li><li class="toc-level-3"><a href="#option-b-exiftool-on-a-copy">Option B: ExifTool on a copy</a></li><li class="toc-level-2"><a href="#4-verify-the-file-you-will-share">4. Verify the file you will share</a></li><li class="toc-level-2"><a href="#5-platform-and-app-differences">5. Platform and app differences</a></li><li class="toc-level-2"><a href="#6-common-pitfalls">6. Common pitfalls</a></li><li class="toc-level-2"><a href="#7-prevent-future-location-data">7. Prevent future location data</a></li></ul></nav>
@@ -136,6 +137,7 @@
 <p>Check the final file, not the original and not only the app&#x27;s display.</p>
 <pre><code language="text">exiftool -a -G1 -s photo.jpg</code></pre>
 <p>Look for GPS coordinates and other location fields across the groups shown. A blank map or the absence of one GPS tag is only a partial check. Review the image itself for visible clues. <a href="https://exiftool.org/faq.html#Q3">ExifTool FAQ</a></p>
+<p>For a JPEG copy, you can also <a href="https://mehmeet.com/tools/exif-viewer/">inspect JPEG metadata locally in your browser with the EXIF Viewer</a>. It displays tags stored in that file; it does not remove metadata, edit the photo, or guarantee that the file is safe to share.</p>
 <p>Also check:</p>
 <ul>
 <li>Orientation: does the photo still appear upright?
