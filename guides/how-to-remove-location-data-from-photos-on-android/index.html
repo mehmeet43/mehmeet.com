@@ -56,7 +56,8 @@
         "@type": "WebPage",
         "@id": "https://mehmeet.com/guides/how-to-remove-location-data-from-photos-on-android/"
       },
-      "datePublished": "2026-12-23"
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -103,7 +104,7 @@
 
         <p class="article-subtitle">Clear a place in Google Photos, check a file for camera-added GPS, and turn off location for future shots.</p>
 
-        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-23">2026-12-23</time> · 4 min read</p>
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-23">2026-12-23</time> · Updated <time datetime="2026-12-25">2026-12-25</time> · 4 min read</p>
     </header>
 
     <nav class="article-toc" aria-label="Table of contents"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#remove-a-place-managed-by-google-photos">Remove a place managed by Google Photos</a></li><li class="toc-level-2"><a href="#remove-location-with-samsung-gallery">Remove location with Samsung Gallery</a></li><li class="toc-level-2"><a href="#share-without-showing-a-location-in-google-photos">Share without showing a location in Google Photos</a></li><li class="toc-level-2"><a href="#stop-future-android-photos-from-recording-location">Stop future Android photos from recording location</a></li><li class="toc-level-2"><a href="#advanced-workflow-for-camera-added-gps-in-a-jpeg-file">Advanced workflow for camera-added GPS in a JPEG file</a></li></ul></nav>
@@ -151,6 +152,7 @@
 <pre><code language="text">exiftool -ext jpg -all= --icc_profile:all -tagsfromfile @ -colorspacetags DIR</code></pre>
 <p>Keep the originals. ExifTool normally creates a backup with the suffix <code>_original</code>. Removing EXIF Orientation can change how a photo is displayed. Check orientation and colors, then inspect the file you plan to send for location fields across the listed groups. <a href="https://exiftool.org/exiftool_pod.html">ExifTool command reference</a> · <a href="https://exiftool.org/faq.html#Q3">ExifTool FAQ</a></p>
 <pre><code language="text">exiftool -a -G1 -s photo.jpg</code></pre>
+<p>If the file is a JPEG and you want to check its stored tags locally in the browser, you can <a href="https://mehmeet.com/tools/exif-viewer/">inspect JPEG metadata with the EXIF Viewer</a>. It only displays metadata; it does not remove location data or make an image safe to share.</p>
 
             <p class="article-disclaimer">Steps were checked against official Google and ExifTool documentation on 2026-12-22. Camera settings, menu labels, and Google Photos behavior can vary by manufacturer, app version, OS version, and region.</p>
 

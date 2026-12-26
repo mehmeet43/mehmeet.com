@@ -355,6 +355,14 @@ section {
     margin: 3px 0 0;
 }
 
+.work-with-me-contact {
+    margin-bottom: 8px;
+}
+
+.work-with-me-contact + .work-with-me-contact {
+    margin-top: 8px;
+}
+
 .elsewhere {
     gap: 8px 20px;
     padding-top: 14px;
