@@ -13,6 +13,7 @@
 
 /tools/exif-viewer/vendor/exifreader/LICENSE
   Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
 
 /tools/
   Cache-Control: no-cache
