@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>How to View EXIF GPS Data in Photos | Mehmet Ş. Taşkesen</title>
+
+    <meta
+        name="description"
+        content="See how to find EXIF GPS coordinates in a JPEG, read north, south, east, and west correctly, and check XMP when the EXIF GPS group is empty."
+    >
+
+    <link rel="canonical" href="https://mehmeet.com/guides/view-exif-location-data/">
+
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+    <meta property="og:title" content="View EXIF Location Data in Photos">
+    <meta property="og:description" content="See how to find EXIF GPS coordinates in a JPEG, read north, south, east, and west correctly, and check XMP when the EXIF GPS group is empty.">
+    <meta property="og:url" content="https://mehmeet.com/guides/view-exif-location-data/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="View EXIF Location Data in Photos">
+    <meta name="twitter:description" content="See how to find EXIF GPS coordinates in a JPEG, read north, south, east, and west correctly, and check XMP when the EXIF GPS group is empty.">
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/guides/article.css">
+    <link rel="stylesheet" href="/guides/product-promo.css">
+    <link rel="stylesheet" href="/support-invite.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png">
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "View EXIF Location Data in Photos",
+      "description": "See how to find EXIF GPS coordinates in a JPEG, read north, south, east, and west correctly, and check XMP when the EXIF GPS group is empty.",
+      "author": {
+        "@type": "Person",
+        "name": "Mehmet Ş. Taşkesen"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mehmet Ş. Taşkesen",
+        "url": "https://mehmeet.com/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mehmeet.com/guides/view-exif-location-data/"
+      },
+      "datePublished": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mehmeet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides \u0026 Articles",
+          "item": "https://mehmeet.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "View EXIF Location Data in Photos",
+          "item": "https://mehmeet.com/guides/view-exif-location-data/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+
+<body class="editorial-page">
+
+<main class="container legal-page article-page">
+
+    <header class="legal-header">
+
+        <a href="/" class="back-link">← Home</a>
+
+        <a href="/guides/" class="back-link">← Guides &amp; Articles</a>
+
+
+        <span class="article-category">Digital Privacy</span>
+
+        <h1>View EXIF Location Data in Photos</h1>
+
+        <p class="article-subtitle">Read GPS coordinates and check for location fields outside EXIF before sharing a JPEG.</p>
+
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-28">2026-12-28</time> · 2 min read</p>
+    </header>
+
+    <nav class="article-toc" aria-label="Table of contents"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#read-the-exif-gps-tags">Read the EXIF GPS tags</a></li><li class="toc-level-2"><a href="#look-beyond-the-exif-gps-group">Look beyond the EXIF GPS group</a></li><li class="toc-level-2"><a href="#interpret-the-location-before-sharing">Interpret the location before sharing</a></li></ul></nav>
+
+
+    <section class="article-content">
+
+        <article>
+
+            <p>Check the JPEG you plan to share to see whether it contains GPS coordinates. Start with the EXIF GPS group, then check for coordinates and place names stored elsewhere in the file.</p>
+<h2 id="read-the-exif-gps-tags">Read the EXIF GPS tags</h2>
+<p>Follow the <a href="https://exiftool.org/install.html">ExifTool installation instructions</a>. Run this read-only command on the JPEG:</p>
+<pre><code language="text">exiftool -a -G1 -s -GPS:all photo.jpg</code></pre>
+<p>Replace <code>photo.jpg</code> with your file path. If it contains spaces, put the entire path in double quotes:</p>
+<pre><code language="text">exiftool -a -G1 -s -GPS:all "Photo Copies/sample photo.jpg"</code></pre>
+<p>Read <code>GPSLatitude</code> with <code>GPSLatitudeRef</code> for north or south, and <code>GPSLongitude</code> with <code>GPSLongitudeRef</code> for east or west. Both coordinates and their directions are needed to place the point correctly. For example, 33°15′ south and 18°30′ east are −33.25 and 18.50 in signed decimal degrees. The two reference tags matter when the displayed coordinates have no sign. <a href="https://exiftool.org/TagNames/GPS.html">ExifTool GPS tag reference</a></p>
+<h2 id="look-beyond-the-exif-gps-group">Look beyond the EXIF GPS group</h2>
+<p>A blank result from the GPS filter only tells you that the command displayed no matching tags. Run this broader read:</p>
+<pre><code language="text">exiftool -a -G1 -s photo.jpg</code></pre>
+<p>Check that ExifTool identifies the file as JPEG and look for warnings. Then look for fields such as <code>[XMP-exif] GPSLatitude</code> and <code>GPSLongitude</code> or <code>[XMP-photoshop] City</code>. If the same coordinate tag appears in several groups, compare them. EXIF and XMP can disagree, and entries under <code>[Composite]</code> may be calculated from other tags. <a href="https://exiftool.org/exiftool_pod.html">ExifTool command reference</a> · <a href="https://exiftool.org/TagNames/XMP.html">ExifTool XMP tag reference</a></p>
+<h2 id="interpret-the-location-before-sharing">Interpret the location before sharing</h2>
+<p>Treat a stored coordinate as a location recorded in the file. Editing can change it. If no coordinates turn up, a city field or a visible landmark can still reveal a location. <a href="https://exiftool.org/faq.html">ExifTool FAQ</a></p>
+<p>For a quick check of supported JPEG tags, use the <a href="https://mehmeet.com/tools/exif-viewer/">EXIF Viewer</a> in your browser. The viewer does not inspect XMP metadata. Use the broader ExifTool command above to check XMP fields. If you need to remove a location before sharing, follow the <a href="https://mehmeet.com/guides/how-to-remove-location-data-from-photos/">photo location removal guide</a>.</p>
+
+
+            <section class="support-invite" aria-labelledby="support-invite-heading"><div class="support-invite-inner"><svg class="support-invite-icon" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4h-1a4 4 0 0 1-4-4v-3a4 4 0 0 1 4-4h1a4 4 0 0 1 4 4z"/><path d="M21 15v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3"/><path d="M17 15a2 2 0 0 0-2 2h2a2 2 0 0 0-2-2z"/></svg><div class="support-invite-content"><h3 id="support-invite-heading">Support independent development</h3><p>If you find my free tools or articles useful, you can buy me a coffee and help me keep creating.</p><p class="support-invite-optional">Support is entirely optional. All free resources remain available without payment.</p></div><a class="support-invite-cta external" href="https://buy.stripe.com/14A14mbbU3NK70B8MceIw00" rel="noopener noreferrer">Buy me a coffee</a></div></section>
+
+        </article>
+    </section>
+
+
+
+
+
+
+
+</main>
+
+<footer>
+    <span>© 2026 Mehmet Ş. Taşkesen</span>
+    <nav aria-label="Legal">
+        <a href="/privacy/">Privacy</a>
+        <a href="/support/">Support</a>
+    </nav>
+</footer>
+
+</body>
+</html>
