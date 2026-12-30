@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; blob:; worker-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="EFSAと米国National Academiesの基準値を使って、健康な成人の1日の水分摂取量の目安を確認できます。ブラウザ内で完結し、入力内容は送信・保存されません。">
+  <title>1日の水分摂取量計算ツール｜無料で目安を確認</title>
+  <link rel="canonical" href="https://mehmeet.com/ja/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="en" href="https://mehmeet.com/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="de" href="https://mehmeet.com/de/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="ja" href="https://mehmeet.com/ja/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="fr" href="https://mehmeet.com/fr/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="ko" href="https://mehmeet.com/ko/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="es" href="https://mehmeet.com/es/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="it" href="https://mehmeet.com/it/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="pt-BR" href="https://mehmeet.com/pt-br/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="tr" href="https://mehmeet.com/tr/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="hu" href="https://mehmeet.com/hu/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="x-default" href="https://mehmeet.com/tools/water-intake-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="1日の水分摂取量計算ツール｜無料で目安を確認">
+  <meta property="og:description" content="EFSAと米国National Academiesの基準値を使って、健康な成人の1日の水分摂取量の目安を確認できます。ブラウザ内で完結し、入力内容は送信・保存されません。">
+  <meta property="og:url" content="https://mehmeet.com/ja/tools/water-intake-calculator/">
+  <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+  <meta property="og:image" content="https://mehmeet.com/favicon/favicon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Mehmeet site icon">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="stylesheet" href="/tools/water-intake-calculator/styles.css">
+  <link rel="icon" href="/favicon/favicon.ico">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">メインコンテンツへスキップ</a>
+
+  <main id="main" class="shell" tabindex="-1">
+    <nav class="tool-nav" aria-label="サイト" data-i18n-aria-label="navAria">
+      <a href="/ja/" data-i18n="navHome">ホーム</a>
+      <a href="/ja/tools/" data-i18n="navTools">ツール</a>
+    </nav>
+
+    <header class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-i18n="pageTitle">1日の水分摂取量計算ツール</h1>
+      <p class="intro-text" data-i18n="intro">EFSAと米国National Academiesが公表している基準値をもとに、健康な成人の1日の水分摂取量の目安を確認できます。アカウント不要、追跡なし。入力した内容がブラウザの外に出ることはありません。</p>
+    </header>
+
+    <section class="panel calculator-panel" aria-labelledby="form-heading">
+      <div class="panel-top">
+        <h2 id="form-heading" data-i18n="formHeading">1日の水分摂取量の目安を確認</h2>
+        <div class="locale-field">
+          <label for="locale-select" data-i18n="languageLabel">言語</label>
+          <select id="locale-select" autocomplete="off">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="ja">日本語</option>
+            <option value="fr">Français</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="it">Italiano</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="tr">Türkçe</option>
+            <option value="hu">Magyar</option>
+          </select>
+        </div>
+      </div>
+      <p class="panel-intro" data-i18n="formIntro">成人向けの基準値が当てはまるか確認するため、いくつか入力してください。個人向けの処方や目標値を計算するものではありません。</p>
+
+      <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+        <p data-i18n="errSummary">強調表示された項目を確認して、もう一度お試しください。</p>
+      </div>
+
+      <form id="calculator-form" novalidate autocomplete="off">
+        <fieldset class="field-group unit-group">
+          <legend data-i18n="unitLegend">単位</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="units" value="metric" checked>
+              <span data-i18n="unitMetric">メートル法（リットル）</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="units" value="us">
+              <span data-i18n="unitUs">米国単位（カップ・fl oz）</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-group">
+          <label for="age-input" data-i18n="ageLabel">年齢（歳）</label>
+          <input id="age-input" name="age" type="text" inputmode="numeric" autocomplete="off" aria-describedby="age-hint age-error" required>
+          <p id="age-hint" class="hint" data-i18n="ageHint">この計算機は19歳以上の成人を対象としています。</p>
+          <p id="age-error" class="field-error" hidden></p>
+        </div>
+
+        <fieldset id="sex-fieldset" class="field-group" aria-describedby="sex-hint sex-error">
+          <legend data-i18n="sexLegend">基準値で用いる性別</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="sex" value="male">
+              <span data-i18n="sexMale">男性</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="sex" value="female">
+              <span data-i18n="sexFemale">女性</span>
+            </label>
+          </div>
+          <p id="sex-hint" class="hint" data-i18n="sexHint">EFSAと米国National Academiesが別々の目安値を公表しているのは、成人男性と成人女性のみです。</p>
+          <p id="sex-error" class="field-error" hidden></p>
+        </fieldset>
+
+        <div class="field-grid" id="pregnancy-grid">
+          <div class="field-group" id="pregnancy-field" hidden>
+            <label for="pregnancy-select" data-i18n="pregnancyLabel">妊娠・授乳の有無</label>
+            <select id="pregnancy-select" name="pregnancy" aria-describedby="pregnancy-hint pregnancy-error" required disabled>
+              <option value="" data-i18n="chooseOption">選択してください</option>
+              <option value="none" data-i18n="pregnancyNone">妊娠していない・授乳中ではない</option>
+              <option value="pregnant" data-i18n="pregnancyPregnant">妊娠中</option>
+              <option value="breastfeeding" data-i18n="pregnancyBreastfeeding">授乳中</option>
+            </select>
+            <p id="pregnancy-hint" class="hint" data-i18n="pregnancyHint">妊娠中・授乳中は個別の指導が必要なため、この計算機の対象外です。</p>
+            <p id="pregnancy-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field-group" id="fluid-field">
+            <label for="fluid-select" data-i18n="fluidLabel">水分制限、または水分バランスに影響する疾患</label>
+            <select id="fluid-select" name="fluidRestriction" aria-describedby="fluid-hint fluid-error" required>
+              <option value="" data-i18n="chooseOption">選択してください</option>
+              <option value="no" data-i18n="fluidNo">いいえ</option>
+              <option value="yes" data-i18n="fluidYes">はい</option>
+            </select>
+            <p id="fluid-hint" class="hint" data-i18n="fluidHint">腎臓・心臓・肝臓の疾患や、医師から水分を制限するよう指示されている場合を含みます。</p>
+            <p id="fluid-error" class="field-error" hidden></p>
+          </div>
+        </div>
+
+        <p class="required-note" data-i18n="requiredNote">すべての項目が必須です。</p>
+
+        <div class="form-actions">
+          <button type="submit" class="button button-primary" data-i18n="submit">目安量を表示</button>
+          <button type="button" id="clear-button" class="button button-secondary" data-i18n="clear">クリア</button>
+        </div>
+        <p class="privacy-note" data-i18n="privacyNote">計算はこの端末内で行われます。入力内容は保存も送信もされません。</p>
+      </form>
+    </section>
+
+    <section id="result-section" class="panel result-panel" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading" tabindex="-1" data-i18n="resultHeading">1日の総水分摂取量</h2>
+      <p id="result-lead" class="result-lead"></p>
+      <div id="result-cards" class="result-grid"></div>
+      <p class="callout" data-i18n="resultTotalNote">総水分とは、飲み水、水以外のすべての飲み物、食べ物に含まれる水分を合わせた量です。水だけを飲む量の目標値ではありません。</p>
+      <p class="fine-print" data-i18n="resultNotPrescription">これは集団向けの基準値であり、個人向けの処方ではありません。必要量は体格、活動量、気候、食事、健康状態によって変わります。医療従事者から水分量の指示を受けている場合は、その指示に従ってください。</p>
+    </section>
+
+    <section id="message-section" class="panel message-panel" aria-labelledby="message-heading" hidden>
+      <h2 id="message-heading" tabindex="-1" data-i18n="unsupportedHeading">この計算機の対象外です</h2>
+      <p id="message-text"></p>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading" data-i18n="guideHeading">水分摂取量の基準値について</h2>
+      <div class="guide-copy">
+        <h3 data-i18n="h2Total">総水分と「飲み水」は同じではありません</h3>
+        <p data-i18n="pTotal">EFSAと米国National Academiesの値は、水、水以外のすべての飲み物、食べ物の水分を合わせた「総水分」に対するものです。飲み水はその一部にすぎません。どちらの資料も、水だけを飲む量について一律の目標値は定めていません。</p>
+
+        <h3 data-i18n="h2Who">基準値が当てはまる人</h3>
+        <p data-i18n="pWho">この計算機は19歳以上の健康な成人を対象としています。EFSAの値は、温暖な環境温度と中等度の身体活動量（PAL 1.6）を前提としています。米国の値は、全国調査における総水分摂取量の中央値に基づく目安量（Adequate Intake）です。子ども、妊娠中・授乳中の人、腎臓・心臓・肝臓の疾患がある人、水分制限を指示されている人、持久力系アスリート、極端な暑さにさらされる人は対象外です。必要量が異なる可能性がある場合は、医療従事者や管理栄養士にご相談ください。</p>
+
+        <h3 data-i18n="h2Why">なぜ2つの異なる値があるのですか？</h3>
+        <p data-i18n="pWhy">EFSAは男性2.5 L/日、女性2.0 L/日を目安量としています。米国National Academiesは男性3.7 L/日、女性2.7 L/日を目安量としています。根拠の評価方法や参照集団が異なるため、値も異なります。両方を示すことで、一つの数値を個人向けの処方として提示することを避けています。</p>
+
+        <h3 data-i18n="h2NoWeight">なぜ体重を使わないのですか？</h3>
+        <p data-i18n="pNoWeight">体重に一定のミリリットル数を掛ける式がよく知られていますが、EFSAと米国National Academiesの基準値は体重式ではありません。そのため、この計算機は体重から結果を作り出しません。よく引用される「1日8杯」というルールも、これらの資料の基準値ではありません。</p>
+
+        <h3 data-i18n="h2Sources">主な出典</h3>
+        <ul class="source-list">
+          <li lang="en">
+            <span data-i18n="sourceEfsa">EFSA Panel on Dietetic Products, Nutrition, and Allergies (NDA). Scientific Opinion on Dietary Reference Values for water. EFSA Journal 2010;8(3):1459. Adopted 4 December 2009; published 25 March 2010. doi:10.2903/j.efsa.2010.1459.</span>
+            <a href="https://www.efsa.europa.eu/en/efsajournal/pub/1459" target="_blank" rel="noopener noreferrer" data-i18n="linkEfsa">EFSAの意見書を読む</a>
+          </li>
+          <li lang="en">
+            <span data-i18n="sourceNam">Institute of Medicine (US) Panel on Dietary Reference Intakes for Electrolytes and Water. Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate. Washington, DC: The National Academies Press; 2005. doi:10.17226/10925. See Chapter 4, Water.</span>
+            <a href="https://nap.nationalacademies.org/catalog/10925/dietary-reference-intakes-for-water-potassium-sodium-chloride-and-sulfate" target="_blank" rel="noopener noreferrer" data-i18n="linkNam">National Academiesの報告ページを見る</a>
+            <a href="https://nap.nationalacademies.org/read/10925/chapter/6" target="_blank" rel="noopener noreferrer" data-i18n="linkNamChapter">「Water」の章をオンラインで読む</a>
+          </li>
+          <li lang="en">
+            <span data-i18n="sourceCdc">Centers for Disease Control and Prevention. About Water and Healthier Drinks. Page updated 10 December 2026; accessed 29 December 2026.</span>
+            <a href="https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html" target="_blank" rel="noopener noreferrer" data-i18n="linkCdc">CDCのページを読む</a>
+          </li>
+        </ul>
+        <p class="fine-print" data-i18n="sourceNote">出典の値とページは2026年12月29日に確認しました。外部リンクは発行元のページを開きます。</p>
+
+        <h3 data-i18n="h2Faq">よくある質問</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="q1">水だけをどれだけ飲めばよいか分かりますか？</summary>
+            <p data-i18n="a1">いいえ。表示されるのは総水分の基準値です。水は、他の飲み物や食べ物と並ぶ構成要素の一つです。喉の渇き、尿の色、天気、活動量、医療上の指示も考慮する必要があります。</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">毎日8杯の水を飲むべきですか？</summary>
+            <p data-i18n="a2">毎日コップ8杯の水を飲むことは、すべての人に共通する推奨事項ではありません。ここで示す目安量には、ほかの飲み物や食べ物に含まれる水分も含まれます。</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">妊娠中、授乳中、体調が悪いときにも使えますか？</summary>
+            <p data-i18n="a3">妊娠中・授乳中の方や、水分バランスに影響する疾患のある方は対象外です。個別の水分摂取については医療従事者にご相談ください。</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">これは水分記録アプリや医療アドバイスですか？</summary>
+            <p data-i18n="a4">いいえ。健康な成人向けの教育用の基準値推定ツールです。脱水を診断したり、飲み物を記録したり、医療アドバイスの代わりになったりするものではありません。飲み物を記録してリマインダーを設定したい場合は、Chala Water Tracker をご覧ください。</p>
+          </details>
+        </div>
+
+        <div class="chala-callout">
+          <h3 data-i18n="chalaHeading">毎日の水分摂取を記録する</h3>
+          <p><span data-i18n="chalaText">Chala Water Trackerでは、飲み物の記録や水分補給のリマインダー設定ができます。</span> <a href="/ja/apps/chala-water-tracker/" data-i18n="chalaLink">Chala Water Tracker</a></p>
+        </div>
+      </div>
+
+      <details class="disclosure">
+        <summary data-i18n="privacyHeading">プライバシーと技術上の制限</summary>
+        <div class="info-grid">
+          <div class="info-block">
+            <p data-i18n="privacyP1">計算はブラウザ内で行われます。このツールは入力内容や計算結果を保存・送信しません。</p>
+          </div>
+          <div class="info-block">
+            <p data-i18n="privacyP2">ページにはネットワーク接続を遮断する厳格な Content Security Policy を適用しています。基準値は固定値であり、サーバーから取得しません。これは教育用ツールであり、医療機器ではありません。</p>
+          </div>
+          <div class="info-block">
+            <p data-i18n="privacyP3">ブラウザ拡張機能や端末側の機能は、このページの制御範囲外です。</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span data-i18n="footerTagline">1日の水分摂取量計算ツール</span>
+      <nav class="tool-nav" aria-label="フッター" data-i18n-aria-label="footerNavAria">
+        <a href="/privacy/" data-i18n="footerPrivacy">プライバシー</a>
+        <a href="/support/" data-i18n="footerSupport">サポート</a>
+      </nav>
+    </div>
+  </footer>
+
+  <p id="live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <noscript><p class="shell error-text" data-i18n="noscript">ブラウザ内で目安を計算するには JavaScript が必要です。</p></noscript>
+  <script data-cfasync="false" type="module" src="/tools/water-intake-calculator/app.js"></script>
+</body>
+</html>

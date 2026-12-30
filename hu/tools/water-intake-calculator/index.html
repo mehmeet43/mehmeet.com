@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; blob:; worker-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Becsülje meg egészséges felnőttek napi teljes vízbevitelét az EFSA és az amerikai National Academies referenciaértékei alapján. Privát, csak a böngészőben fut, követés nélkül.">
+  <title>Napi vízszükséglet-kalkulátor – ingyenes eszköz</title>
+  <link rel="canonical" href="https://mehmeet.com/hu/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="en" href="https://mehmeet.com/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="de" href="https://mehmeet.com/de/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="ja" href="https://mehmeet.com/ja/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="fr" href="https://mehmeet.com/fr/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="ko" href="https://mehmeet.com/ko/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="es" href="https://mehmeet.com/es/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="it" href="https://mehmeet.com/it/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="pt-BR" href="https://mehmeet.com/pt-br/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="tr" href="https://mehmeet.com/tr/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="hu" href="https://mehmeet.com/hu/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="x-default" href="https://mehmeet.com/tools/water-intake-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Napi vízszükséglet-kalkulátor – ingyenes eszköz">
+  <meta property="og:description" content="Becsülje meg egészséges felnőttek napi teljes vízbevitelét az EFSA és az amerikai National Academies referenciaértékei alapján. Privát, csak a böngészőben fut, követés nélkül.">
+  <meta property="og:url" content="https://mehmeet.com/hu/tools/water-intake-calculator/">
+  <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+  <meta property="og:image" content="https://mehmeet.com/favicon/favicon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Mehmeet site icon">
+  <meta property="og:locale" content="hu_HU">
+  <link rel="stylesheet" href="/tools/water-intake-calculator/styles.css">
+  <link rel="icon" href="/favicon/favicon.ico">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Ugrás a fő tartalomra</a>
+
+  <main id="main" class="shell" tabindex="-1">
+    <nav class="tool-nav" aria-label="Webhely" data-i18n-aria-label="navAria">
+      <a href="/hu/" data-i18n="navHome">Kezdőlap</a>
+      <a href="/hu/tools/" data-i18n="navTools">Eszközök</a>
+    </nav>
+
+    <header class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-i18n="pageTitle">Napi vízszükséglet-kalkulátor</h1>
+      <p class="intro-text" data-i18n="intro">Becsülje meg egészséges felnőttek napi teljes vízbevitelét az EFSA és az amerikai National Academies közzétett referenciaértékei alapján. Nincs fiók, nincs követés, és semmi, amit beír, nem hagyja el a böngészőjét.</p>
+    </header>
+
+    <section class="panel calculator-panel" aria-labelledby="form-heading">
+      <div class="panel-top">
+        <h2 id="form-heading" data-i18n="formHeading">Napi vízbeviteli referenciaértékek</h2>
+        <div class="locale-field">
+          <label for="locale-select" data-i18n="languageLabel">Nyelv</label>
+          <select id="locale-select" autocomplete="off">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="ja">日本語</option>
+            <option value="fr">Français</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="it">Italiano</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="tr">Türkçe</option>
+            <option value="hu">Magyar</option>
+          </select>
+        </div>
+      </div>
+      <p class="panel-intro" data-i18n="formIntro">Adjon meg néhány adatot, hogy a kalkulátor ellenőrizhesse, érvényesek-e a felnőtt referenciaértékek. Személyre szabott előírást nem számol.</p>
+
+      <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+        <p data-i18n="errSummary">Ellenőrizze a megjelölt mezőket, és próbálja újra.</p>
+      </div>
+
+      <form id="calculator-form" novalidate autocomplete="off">
+        <fieldset class="field-group unit-group">
+          <legend data-i18n="unitLegend">Mértékegységek</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="units" value="metric" checked>
+              <span data-i18n="unitMetric">Metrikus (liter)</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="units" value="us">
+              <span data-i18n="unitUs">Amerikai (csésze és fl oz)</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-group">
+          <label for="age-input" data-i18n="ageLabel">Életkor (év)</label>
+          <input id="age-input" name="age" type="text" inputmode="numeric" autocomplete="off" aria-describedby="age-hint age-error" required>
+          <p id="age-hint" class="hint" data-i18n="ageHint">Ez a becslés a 19 éves vagy idősebb felnőttekre vonatkozik.</p>
+          <p id="age-error" class="field-error" hidden></p>
+        </div>
+
+        <fieldset id="sex-fieldset" class="field-group" aria-describedby="sex-hint sex-error">
+          <legend data-i18n="sexLegend">A referenciaértékekben használt nem</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="sex" value="male">
+              <span data-i18n="sexMale">Férfi</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="sex" value="female">
+              <span data-i18n="sexFemale">Nő</span>
+            </label>
+          </div>
+          <p id="sex-hint" class="hint" data-i18n="sexHint">Az EFSA és az amerikai National Academies csak felnőtt férfiakra és nőkre ad meg külön megfelelő beviteli értékeket.</p>
+          <p id="sex-error" class="field-error" hidden></p>
+        </fieldset>
+
+        <div class="field-grid" id="pregnancy-grid">
+          <div class="field-group" id="pregnancy-field" hidden>
+            <label for="pregnancy-select" data-i18n="pregnancyLabel">Terhesség vagy szoptatás</label>
+            <select id="pregnancy-select" name="pregnancy" aria-describedby="pregnancy-hint pregnancy-error" required disabled>
+              <option value="" data-i18n="chooseOption">Válasszon egy lehetőséget</option>
+              <option value="none" data-i18n="pregnancyNone">Nem terhes és nem szoptat</option>
+              <option value="pregnant" data-i18n="pregnancyPregnant">Terhes</option>
+              <option value="breastfeeding" data-i18n="pregnancyBreastfeeding">Szoptat</option>
+            </select>
+            <p id="pregnancy-hint" class="hint" data-i18n="pregnancyHint">A terhesség és a szoptatás egyéni tanácsadást igényel, ezért kívül esik a kalkulátor hatókörén.</p>
+            <p id="pregnancy-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field-group" id="fluid-field">
+            <label for="fluid-select" data-i18n="fluidLabel">Folyadékkorlátozás vagy a folyadékegyensúlyt befolyásoló állapot</label>
+            <select id="fluid-select" name="fluidRestriction" aria-describedby="fluid-hint fluid-error" required>
+              <option value="" data-i18n="chooseOption">Válasszon egy lehetőséget</option>
+              <option value="no" data-i18n="fluidNo">Nem</option>
+              <option value="yes" data-i18n="fluidYes">Igen</option>
+            </select>
+            <p id="fluid-hint" class="hint" data-i18n="fluidHint">Magában foglalja a vese-, szív- és májbetegségeket, valamint az orvosi javaslatra történő folyadékkorlátozást.</p>
+            <p id="fluid-error" class="field-error" hidden></p>
+          </div>
+        </div>
+
+        <p class="required-note" data-i18n="requiredNote">Minden mező kötelező.</p>
+
+        <div class="form-actions">
+          <button type="submit" class="button button-primary" data-i18n="submit">Referenciaértékek megjelenítése</button>
+          <button type="button" id="clear-button" class="button button-secondary" data-i18n="clear">Törlés</button>
+        </div>
+        <p class="privacy-note" data-i18n="privacyNote">A számítás ezen az eszközön történik. Semmi, amit beír, nem kerül mentésre vagy elküldésre.</p>
+      </form>
+    </section>
+
+    <section id="result-section" class="panel result-panel" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading" tabindex="-1" data-i18n="resultHeading">Napi teljes vízbevitel</h2>
+      <p id="result-lead" class="result-lead"></p>
+      <div id="result-cards" class="result-grid"></div>
+      <p class="callout" data-i18n="resultTotalNote">A teljes víz az ivóvizet, az összes többi italt és az élelmiszerekben lévő vizet jelenti. Nem kizárólag a tiszta ivóvízre vonatkozó célérték.</p>
+      <p class="fine-print" data-i18n="resultNotPrescription">Ezek népességszintű referenciaértékek, nem személyre szabott előírások. Az igény a testmérettől, aktivitástól, éghajlattól, étrendtől és egészségi állapottól függ. Ha egészségügyi szakember folyadékcélt adott meg Önnek, kövesse azt.</p>
+    </section>
+
+    <section id="message-section" class="panel message-panel" aria-labelledby="message-heading" hidden>
+      <h2 id="message-heading" tabindex="-1" data-i18n="unsupportedHeading">A kalkulátor nem terjed ki erre</h2>
+      <p id="message-text"></p>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading" data-i18n="guideHeading">A vízbeviteli referenciaértékekről</h2>
+      <div class="guide-copy">
+        <h3 data-i18n="h2Total">A teljes víz nem azonos a tiszta ivóvízzel</h3>
+        <p data-i18n="pTotal">Az EFSA és az amerikai National Academies értékei a teljes vízre vonatkoznak: tiszta víz, minden egyéb ital és az élelmiszerek nedvessége. Az ivóvíz ennek csak egy része. Egyik forrás sem határoz meg egységes célértéket kizárólag a tiszta ivóvízre.</p>
+
+        <h3 data-i18n="h2Who">Kire érvényesek a referenciaértékek?</h3>
+        <p data-i18n="pWho">A kalkulátor 19 éves vagy idősebb egészséges felnőtteket támogat. Az EFSA-értékek mérsékelt környezeti hőmérsékletet és mérsékelt fizikai aktivitást (PAL 1,6) feltételeznek. Az amerikai értékek országos felmérési adatokon alapuló medián teljes vízbevitelre épülő megfelelő beviteli értékek. A kalkulátor nem terjed ki gyermekekre, terhes vagy szoptató személyekre, vese-, szív- vagy májbetegségben szenvedőkre, folyadékkorlátozásra utasítottakra, állóképességi sportolókra és szélsőséges hőségnek kitett emberekre. Ha igénye eltérhet, forduljon egészségügyi szakemberhez vagy dietetikushoz.</p>
+
+        <h3 data-i18n="h2Why">Miért van két különböző érték?</h3>
+        <p data-i18n="pWhy">Az EFSA a férfiaknál 2,5 l/nap, a nőknél 2,0 l/nap megfelelő bevitelt határoz meg. Az amerikai National Academies a férfiaknál 3,7 l/nap, a nőknél 2,7 l/nap értéket ad meg. A testületek eltérően értékelték a bizonyítékokat és különböző referenciapopulációkat használtak, ezért térnek el az értékek. Mindkettő bemutatása elkerüli, hogy egyetlen számot személyre szabott előírásként mutassunk be.</p>
+
+        <h3 data-i18n="h2NoWeight">Miért nem használ testsúlyt?</h3>
+        <p data-i18n="pNoWeight">A népszerű képletek a testsúlyt egy rögzített milliliter-számmal szorozzák, de az EFSA és az amerikai National Academies referenciaértékei nem testsúlyalapú képletek. Ezért a kalkulátor nem gyárt testsúlyon alapuló eredményt. A gyakran idézett „napi 8 pohár” szabály sem ezen források referenciaértéke.</p>
+
+        <h3 data-i18n="h2Sources">Elsődleges források</h3>
+        <ul class="source-list">
+          <li lang="en">
+            <span data-i18n="sourceEfsa">EFSA Panel on Dietetic Products, Nutrition, and Allergies (NDA). Scientific Opinion on Dietary Reference Values for water. EFSA Journal 2010;8(3):1459. Adopted 4 December 2009; published 25 March 2010. doi:10.2903/j.efsa.2010.1459.</span>
+            <a href="https://www.efsa.europa.eu/en/efsajournal/pub/1459" target="_blank" rel="noopener noreferrer" data-i18n="linkEfsa">Az EFSA véleményének olvasása</a>
+          </li>
+          <li lang="en">
+            <span data-i18n="sourceNam">Institute of Medicine (US) Panel on Dietary Reference Intakes for Electrolytes and Water. Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate. Washington, DC: The National Academies Press; 2005. doi:10.17226/10925. See Chapter 4, Water.</span>
+            <a href="https://nap.nationalacademies.org/catalog/10925/dietary-reference-intakes-for-water-potassium-sodium-chloride-and-sulfate" target="_blank" rel="noopener noreferrer" data-i18n="linkNam">A National Academies jelentés oldalának megnyitása</a>
+            <a href="https://nap.nationalacademies.org/read/10925/chapter/6" target="_blank" rel="noopener noreferrer" data-i18n="linkNamChapter">A Water fejezet online olvasása</a>
+          </li>
+          <li lang="en">
+            <span data-i18n="sourceCdc">Centers for Disease Control and Prevention. About Water and Healthier Drinks. Page updated 10 December 2026; accessed 29 December 2026.</span>
+            <a href="https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html" target="_blank" rel="noopener noreferrer" data-i18n="linkCdc">A CDC oldalának olvasása</a>
+          </li>
+        </ul>
+        <p class="fine-print" data-i18n="sourceNote">A forrásértékeket és az oldalakat 2026. december 29-én ellenőriztük. A külső hivatkozások a kiadók oldalait nyitják meg.</p>
+
+        <h3 data-i18n="h2Faq">Kérdések és válaszok</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="q1">Megmondja, mennyi tiszta vizet igyak?</summary>
+            <p data-i18n="a1">Nem. Teljes vízre vonatkozó referenciaértékeket mutat. A tiszta víz egy összetevő az egyéb italok és élelmiszerek mellett. A szomjúság, a vizelet színe, az időjárás, az aktivitás és az orvosi tanácsok is számítanak.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">Naponta 8 pohár vizet kell innom?</summary>
+            <p data-i18n="a2">A napi nyolc pohár víz nem mindenkire érvényes ajánlás. Az itt megjelenített értékek az egyéb italokban és az élelmiszerekben található vizet is tartalmazzák.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">Használhatom terhesen, szoptatáskor vagy betegen?</summary>
+            <p data-i18n="a3">A kalkulátor terhesség, szoptatás vagy a folyadékegyensúlyt befolyásoló betegségek esetén nem alkalmazható. Egyéni tanácsért forduljon egészségügyi szakemberhez.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">Ez folyadéknapló vagy orvosi tanács?</summary>
+            <p data-i18n="a4">Nem. Egészséges felnőtteknek szóló oktatási referencia-becslő eszköz. Nem diagnosztizál kiszáradást, nem naplóz italokat, és nem helyettesít orvosi tanácsot. Ha szeretné rögzíteni az italokat és emlékeztetőket beállítani, ismerje meg a Chala Water Trackert.</p>
+          </details>
+        </div>
+
+        <div class="chala-callout">
+          <h3 data-i18n="chalaHeading">Kövesse nyomon napi vízfogyasztását</h3>
+          <p><span data-i18n="chalaText">A Chala Water Tracker segítségével rögzítheti italait és emlékeztetőket állíthat be:</span> <a href="/hu/apps/chala-water-tracker/" data-i18n="chalaLink">Chala Water Tracker</a></p>
+        </div>
+      </div>
+
+      <details class="disclosure">
+        <summary data-i18n="privacyHeading">Adatvédelem és technikai korlátok</summary>
+        <div class="info-grid">
+          <div class="info-block">
+            <p data-i18n="privacyP1">A számítás közvetlenül a böngészőben történik. A kalkulátor nem tárolja és nem továbbítja a megadott válaszokat vagy az eredményeket.</p>
+          </div>
+          <div class="info-block">
+            <p data-i18n="privacyP2">Az oldal szigorú Content Security Policy-t alkalmaz, amely blokkolja a hálózati kapcsolatokat. A referenciaértékek rögzített állandók, nem szerverről származnak. Ez oktatási eszköz, nem orvostechnikai eszköz.</p>
+          </div>
+          <div class="info-block">
+            <p data-i18n="privacyP3">A böngészőbővítmények és az eszközszintű funkciók kívül esnek az oldal ellenőrzésén.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span data-i18n="footerTagline">Napi vízszükséglet-kalkulátor</span>
+      <nav class="tool-nav" aria-label="Lábléc" data-i18n-aria-label="footerNavAria">
+        <a href="/privacy/" data-i18n="footerPrivacy">Adatvédelem</a>
+        <a href="/support/" data-i18n="footerSupport">Támogatás</a>
+      </nav>
+    </div>
+  </footer>
+
+  <p id="live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <noscript><p class="shell error-text" data-i18n="noscript">A referenciabecslés kiszámításához JavaScript szükséges a böngészőben.</p></noscript>
+  <script data-cfasync="false" type="module" src="/tools/water-intake-calculator/app.js"></script>
+</body>
+</html>

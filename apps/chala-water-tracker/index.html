@@ -1,379 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Chala Water Tracker — Water Intake &amp; Hydration Reminder</title>
-
-    <meta
-        name="description"
-        content="Chala is a simple water tracker for iOS and Android. Log your daily water intake, set goals and reminders, and build consistent hydration habits."
-    >
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chala Water Tracker &amp; Hydration Reminders</title>
+    <meta name="description" content="Log the water you drink, see your daily progress and set simple reminders with Chala for iOS and Android.">
     <link rel="canonical" href="https://mehmeet.com/apps/chala-water-tracker/">
-
+    <link rel="alternate" hreflang="en" href="https://mehmeet.com/apps/chala-water-tracker/">
+    <link rel="alternate" hreflang="de" href="https://mehmeet.com/de/apps/chala-water-tracker/">
+    <link rel="alternate" hreflang="ja" href="https://mehmeet.com/ja/apps/chala-water-tracker/">
+    <link rel="alternate" hreflang="fr" href="https://mehmeet.com/fr/apps/chala-water-tracker/">
+    <link rel="alternate" hreflang="ko" href="https://mehmeet.com/ko/apps/chala-water-tracker/">
+    <link rel="alternate" hreflang="es" href="https://mehmeet.com/es/apps/chala-water-tracker/">
+    <link rel="alternate" hreflang="it" href="https://mehmeet.com/it/apps/chala-water-tracker/">
+    <link rel="alternate" hreflang="pt-BR" href="https://mehmeet.com/pt-br/apps/chala-water-tracker/">
+    <link rel="alternate" hreflang="tr" href="https://mehmeet.com/tr/apps/chala-water-tracker/">
+    <link rel="alternate" hreflang="hu" href="https://mehmeet.com/hu/apps/chala-water-tracker/">
+    <link rel="alternate" hreflang="x-default" href="https://mehmeet.com/apps/chala-water-tracker/">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
-    <meta property="og:title" content="Chala Water Tracker — Water Intake &amp; Hydration Reminder">
-    <meta
-        property="og:description"
-        content="A simple and approachable water tracking app for building consistent hydration habits. Log intake, set goals and reminders on iOS and Android."
-    >
+    <meta property="og:title" content="Chala Water Tracker &amp; Hydration Reminders">
+    <meta property="og:description" content="Log the water you drink, see your daily progress and set simple reminders with Chala for iOS and Android.">
     <meta property="og:url" content="https://mehmeet.com/apps/chala-water-tracker/">
-
+    <meta property="og:image" content="https://mehmeet.com/images/products/chala-water-tracker/icon.webp">
+    <meta property="og:image:alt" content="Chala Water Tracker">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Chala Water Tracker — Water Intake &amp; Hydration Reminder">
-    <meta
-        name="twitter:description"
-        content="A simple and approachable water tracking app for building consistent hydration habits. Log intake, set goals and reminders on iOS and Android."
-    >
-
+    <meta name="twitter:title" content="Chala Water Tracker &amp; Hydration Reminders">
+    <meta name="twitter:description" content="Log the water you drink, see your daily progress and set simple reminders with Chala for iOS and Android.">
     <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/apps/product.css">
-    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
-    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png">
-    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "SoftwareApplication",
-                "name": "Chala Water Tracker",
-                "applicationCategory": "HealthApplication",
-                "operatingSystem": "iOS, Android",
-                "url": "https://mehmeet.com/apps/chala-water-tracker/",
-                "sameAs": [
-                    "https://apps.apple.com/us/app/chala-water-tracker/id6847654229",
-                    "https://play.google.com/store/apps/details?id=com.mehmeet.chala.water"
-                ]
-            },
-            {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Home",
-                        "item": "https://mehmeet.com/"
-                    },
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "Chala Water Tracker",
-                        "item": "https://mehmeet.com/apps/chala-water-tracker/"
-                    }
-                ]
-            },
-            {
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": "What is Chala Water Tracker?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Chala is a water tracking app for building consistent hydration habits. You can log your daily water intake, keep track of your goals and history, and use reminders to stay on track."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Do I need an account to use Chala?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "No. Chala is designed to keep your personal hydration records on your device, and you do not need to create an account to use its core features."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How do reminders work?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "With your permission, Chala can show local notifications reminding you to drink water or take a water break. Your reminder schedules are managed on your device, and you can change or disable them at any time."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "What is Chala Plus?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Chala offers free core features along with optional premium features through Chala Plus. Purchases are processed by the App Store on iOS and Google Play on Android."
-                        }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Is Chala medical advice?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "No. Chala is intended for personal hydration tracking and general wellness purposes. It does not provide medical advice, diagnosis or treatment, and individual hydration needs vary."
-                        }
-                    }
-                ]
-            }
-        ]
-    }
-    </script>
+    <link rel="stylesheet" href="/apps/product-landing.css">
+    <link rel="icon" href="/images/products/chala-water-tracker/icon.webp" type="image/webp">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "url": "https://mehmeet.com/apps/chala-water-tracker/", "name": "Chala Water Tracker & Hydration Reminders", "description": "Log the water you drink, see your daily progress and set simple reminders with Chala for iOS and Android.", "inLanguage": "en", "mainEntity": {"@id": "https://mehmeet.com/apps/chala-water-tracker/#app"}}, {"@type": "SoftwareApplication", "@id": "https://mehmeet.com/apps/chala-water-tracker/#app", "name": "Chala Water Tracker", "url": "https://mehmeet.com/apps/chala-water-tracker/", "image": "https://mehmeet.com/images/products/chala-water-tracker/icon.webp", "description": "Log the water you drink, see your daily progress and set simple reminders with Chala for iOS and Android.", "applicationCategory": "HealthApplication", "operatingSystem": "iOS, iPadOS, Android", "sameAs": ["https://apps.apple.com/us/app/chala-water-tracker/id6847654229", "https://play.google.com/store/apps/details?id=com.mehmeet.chala.water&hl=en&gl=US"]}]}</script>
+    <script src="/apps/product-gallery.js" defer></script>
 </head>
-
 <body>
-
-<main class="container legal-page product-page">
-
-    <header class="legal-header">
-
-        <a href="/" class="back-link">← Home</a>
-
-        <div class="product-hero">
-            <img
-                class="product-icon"
-                src="/icons/chala-water-tracker.webp"
-                alt="Chala Water Tracker app icon"
-                width="100"
-                height="100"
-            >
-            <div class="product-hero-text">
+<main class="container product-landing">
+    <header class="landing-hero">
+        <a class="landing-home" href="/">← Home</a>
+        <div class="landing-intro">
+            <img class="landing-icon" src="/images/products/chala-water-tracker/icon.webp" alt="" width="256" height="256">
+            <div>
                 <h1>Chala Water Tracker</h1>
-                <p class="product-tagline">
-                    A simple and approachable way to track your water
-                    intake and build consistent hydration habits.
-                </p>
-                <p class="product-platforms">iOS (iPhone, iPad) · Android</p>
-                <div class="product-actions">
-                    <a
-                        class="store-button"
-                        href="https://apps.apple.com/us/app/chala-water-tracker/id6847654229"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        App Store →
-                    </a>
-                    <a
-                        class="store-button"
-                        href="https://play.google.com/store/apps/details?id=com.mehmeet.chala.water"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        Google Play →
-                    </a>
+                <p class="landing-value">Track your water intake with Chala</p>
+                <p>Start with a water log and a goal you choose. Add what you drink throughout the day to see how it adds up.</p>
+                <p class="landing-platforms">iPhone · iPad · Android</p>
+                <div class="landing-stores">
+                    <a class="landing-badge-apple" href="https://apps.apple.com/us/app/chala-water-tracker/id6847654229"><img src="/images/store-badges/app-store-en.svg" alt="Download on the App Store" width="120" height="40"></a>
+                    <a class="landing-badge-google" href="https://play.google.com/store/apps/details?id=com.mehmeet.chala.water&amp;hl=en&amp;gl=US"><img src="/images/store-badges/google-play-en.png" alt="Get it on Google Play" width="646" height="250"></a>
                 </div>
             </div>
         </div>
-
-
     </header>
-
-    <!--
-        Screenshot gallery (not yet published):
-        add verified screenshots as WebP files with width/height,
-        descriptive alt text and loading="lazy" below the fold,
-        using .screenshot-grid from /apps/product.css.
-        Optional video section: add later with .product-video.
-    -->
-
-    <section class="legal-content product-content">
-
-        <h2>Overview</h2>
-
-        <p>
-            Chala helps you keep track of your daily water intake so
-            drinking water becomes a simple, consistent habit. Log
-            what you drink, follow your daily goal, and look back at
-            your history and statistics over time.
-        </p>
-
-        <p>
-            Chala is available on iOS via the App Store and on
-            Android via Google Play. Core water
-            tracking is free, with optional premium features
-            available through Chala Plus.
-        </p>
-
-        <h2>Features</h2>
-
-        <h3>Daily water tracking</h3>
-        <p>
-            Record your water intake amounts through the day and see
-            how they add up against your daily goal. Your hydration
-            records stay on your device.
-        </p>
-
-        <h3>Goals and history</h3>
-        <p>
-            Set a daily hydration goal that fits your routine, and
-            review your hydration history and statistics to see your
-            progress over time.
-        </p>
-
-        <h3>Reminders and water breaks</h3>
-        <p>
-            With your permission, Chala can remind you to drink
-            water or take a water break. Reminder schedules are
-            managed on your device, and you can change them or turn
-            notifications off whenever you like.
-        </p>
-
-        <h3>Private by design</h3>
-        <p>
-            Chala does not require an account, and there is no
-            backend collecting your hydration records, goals or
-            reminder preferences. The app contains no advertising
-            and no developer-operated analytics or advertising
-            tracking. See the
-            <a href="/privacy/chala/">privacy policy</a> for details.
-        </p>
-
-        <h3>Chala Plus</h3>
-        <p>
-            Essential water tracking is free. Chala Plus is an
-            optional premium upgrade for advanced functionality,
-            purchased through the App Store on iOS or Google Play
-            on Android.
-        </p>
-
-        <h2>Frequently asked questions</h2>
-
-        <h3>What is Chala Water Tracker?</h3>
-        <p>
-            Chala is a water tracking app for building consistent
-            hydration habits. You can log your daily water intake,
-            keep track of your goals and history, and use reminders
-            to stay on track.
-        </p>
-
-        <h3>Do I need an account to use Chala?</h3>
-        <p>
-            No. Chala is designed to keep your personal hydration
-            records on your device, and you do not need to create
-            an account to use its core features.
-        </p>
-
-        <h3>How do reminders work?</h3>
-        <p>
-            With your permission, Chala can show local notifications
-            reminding you to drink water or take a water break. Your
-            reminder schedules are managed on your device, and you
-            can change or disable them at any time.
-        </p>
-
-        <h3>What is Chala Plus?</h3>
-        <p>
-            Chala offers free core features along with optional
-            premium features through Chala Plus. Purchases are
-            processed by the App Store on iOS and Google Play on
-            Android.
-        </p>
-
-        <h3>Is Chala medical advice?</h3>
-        <p>
-            No. Chala is intended for personal hydration tracking
-            and general wellness purposes. It does not provide
-            medical advice, diagnosis or treatment, and individual
-            hydration needs vary.
-        </p>
-
-        <h2 id="more-apps">More apps by Mehmeet</h2>
-
-        <p class="more-apps-intro">
-            Explore more apps and games from the same developer.
-        </p>
-
-        <ul class="more-apps-list">
-
-            <li>
-                <a
-                    class="more-apps-item"
-                    href="/apps/focora/">
-                    <img
-                        class="app-icon"
-                        src="/icons/focora.webp"
-                        alt=""
-                        width="48"
-                        height="48"
-                    >
-                    <div class="more-apps-text">
-                        <h4>Focora</h4>
-                        <p>Focus timer for iPhone and iPad</p>
-                    </div>
-                    <span class="more-apps-cta">Details →</span>
-                </a>
-            </li>
-
-            <li>
-                <a
-                    class="more-apps-item"
-                    href="/apps/pixtweak/">
-                    <img
-                        class="app-icon"
-                        src="/icons/pixtweak.webp"
-                        alt=""
-                        width="48"
-                        height="48"
-                    >
-                    <div class="more-apps-text">
-                        <h4>PixTweak</h4>
-                        <p>Private photo editor for iPhone and iPad</p>
-                    </div>
-                    <span class="more-apps-cta">Details →</span>
-                </a>
-            </li>
-
-            <li>
-                <a
-                    class="more-apps-item"
-                    href="/apps/puzzleo/">
-                    <img
-                        class="app-icon"
-                        src="/icons/puzzleo.webp"
-                        alt=""
-                        width="48"
-                        height="48"
-                    >
-                    <div class="more-apps-text">
-                        <h4>Puzzleo</h4>
-                        <p>Sliding tile puzzles for quick play</p>
-                    </div>
-                    <span class="more-apps-cta">Details →</span>
-                </a>
-            </li>
-
-            <li>
-                <a
-                    class="more-apps-item"
-                    href="/apps/cueflow/">
-                    <img
-                        class="app-icon"
-                        src="/icons/cueflow.webp"
-                        alt=""
-                        width="48"
-                        height="48"
-                    >
-                    <div class="more-apps-text">
-                        <h4>CueFlow</h4>
-                        <p>M3U playlist player for Apple TV</p>
-                    </div>
-                    <span class="more-apps-cta">Details →</span>
-                </a>
-            </li>
-
-        </ul>
-
-        <p class="view-all"><a href="/">View all apps →</a></p>
-
+    <section data-product-gallery aria-labelledby="gallery-heading"><h2 id="gallery-heading">See Chala in use</h2><div data-platform-selector class="landing-platform-selector" hidden role="group" aria-label="Choose a platform for screenshots"><button type="button" aria-controls="gallery-ios" aria-pressed="false">iPhone / iPad</button><button type="button" aria-controls="gallery-android" aria-pressed="false">Android</button></div><div id="gallery-ios" class="landing-gallery-section"><h3 id="gallery-label-ios">iPhone / iPad</h3><div class="landing-gallery" data-count="4" role="group" tabindex="0" aria-labelledby="gallery-label-ios"><figure><div class="landing-screen"><img src="/images/products/chala-water-tracker/ios-today-en.webp" width="720" height="1566" alt="The daily progress ring and Quick Add buttons" loading="lazy" decoding="async"></div><figcaption>The daily progress ring and Quick Add buttons<small>English interface</small></figcaption></figure><figure><div class="landing-screen"><img src="/images/products/chala-water-tracker/ios-quick-sip-en.webp" width="720" height="1281" alt="Quick Sip and other serving sizes on a compact iPhone" loading="lazy" decoding="async"></div><figcaption>Quick Sip and other serving sizes on a compact iPhone<small>English interface</small></figcaption></figure><figure><div class="landing-screen"><img src="/images/products/chala-water-tracker/ios-reminders-en.webp" width="720" height="1561" alt="Reminder hours and settings. Advanced options shown require Plus." loading="lazy" decoding="async"></div><figcaption>Reminder hours and settings. Advanced options shown require Plus.<small>English interface</small></figcaption></figure><figure><div class="landing-screen"><img src="/images/products/chala-water-tracker/ios-history-en.webp" width="720" height="1566" alt="Seven-day history and a daily summary" loading="lazy" decoding="async"></div><figcaption>Seven-day history and a daily summary<small>English interface</small></figcaption></figure></div></div>
+<div id="gallery-android" class="landing-gallery-section"><h3 id="gallery-label-android">Android</h3><div class="landing-gallery" data-count="3" role="group" tabindex="0" aria-labelledby="gallery-label-android"><figure><div class="landing-screen"><img src="/images/products/chala-water-tracker/android-today-en.webp" width="720" height="1600" alt="Daily progress, a logged drink and quick entries on Android" loading="lazy" decoding="async"></div><figcaption>Daily progress, a logged drink and quick entries on Android<small>English interface</small></figcaption></figure><figure><div class="landing-screen"><img src="/images/products/chala-water-tracker/android-reminders-tr.webp" width="720" height="1600" alt="Android reminder settings. Water Breaks requires Plus." loading="lazy" decoding="async"></div><figcaption>Android reminder settings. Water Breaks requires Plus.<small>Turkish interface</small></figcaption></figure><figure><div class="landing-screen"><img src="/images/products/chala-water-tracker/android-history-en.webp" width="720" height="1600" alt="Seven-day history and a daily summary" loading="lazy" decoding="async"></div><figcaption>Seven-day history and a daily summary<small>English interface</small></figcaption></figure></div></div></section>
+    <section aria-labelledby="features-heading">
+        <h2 id="features-heading">Six ways Chala helps you track water</h2>
+        <ul class="landing-feature-grid"><li><h3><span class="landing-glyph" aria-hidden="true">≋</span>Keep a water log</h3><p>Add a drink when you finish a glass or refill your bottle. Everyday water tracking is free.</p></li>
+<li><h3><span class="landing-glyph" aria-hidden="true">◷</span>Set a reminder that fits your day</h3><p>Choose when you want a basic reminder and allow notifications on your device. You can change or turn off the reminders.</p></li>
+<li><h3><span class="landing-glyph" aria-hidden="true">+</span>Quick Add and Quick Sip</h3><p>Use a preset for a glass or bottle, record a small sip, or enter the amount you actually drank.</p></li>
+<li><h3><span class="landing-glyph" aria-hidden="true">◎</span>A daily goal you choose</h3><p>Set an amount to track and see how your entries add up during the day.</p></li>
+<li><h3><span class="landing-glyph" aria-hidden="true">▥</span>Daily progress and history</h3><p>Check your running total, then look back at the past seven days with Free.</p></li>
+<li><h3><span class="landing-glyph" aria-hidden="true">◇</span>Optional advanced controls</h3><p>Chala Plus adds reminder controls, older history and longer-term statistics.</p></li></ul>
     </section>
-
-    <footer>
-        <span>© 2026 Mehmet Ş. Taşkesen</span>
-        <nav aria-label="Legal">
-            <a href="/privacy/">Privacy</a>
-            <a href="/support/">Support</a>
-        </nav>
-    </footer>
-
+    <section aria-labelledby="routine-heading">
+        <h2 id="routine-heading">Fit the log to your routine</h2>
+        <div class="landing-routine"><h3>Log a refill without counting it twice</h3><p>If you top up your bottle before it is empty, log only what you already drank. Use a Quick Add preset for a familiar serving or the custom field when the preset does not match. Quick Sip is handy for small amounts you want to record as you go.</p></div>
+<div class="landing-routine"><h3>Choose a reminder you can act on</h3><p>Start with a time when getting a glass is easy, such as after coming back from lunch. Allow notifications to receive reminders. Free iPhone and iPad reminders use basic scheduling. Free Android uses its Balanced schedule. Check the comparison if setting your own active hours is important.</p></div>
+<div class="landing-routine"><h3>Review a week before changing your routine</h3><p>Look at which days you logged water. A blank day might mean you forgot to enter drinks. Plus gives you more history and weekly or monthly statistics if you want to compare longer periods.</p></div>
+    </section>
+    <section aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading">Free and Chala Plus</h2>
+        <p>Core tracking is free. Chala Plus is an optional one-time in-app purchase through your device’s store.</p>
+        <table class="landing-table" aria-labelledby="comparison-heading"><thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Plus</th></tr></thead><tbody><tr><th scope="row">Logging and daily goal</th><td>Quick Add, Quick Sip, custom amounts and daily progress</td><td>Includes free logging and daily progress</td></tr>
+<tr><th scope="row">History</th><td>Seven days</td><td>Full history and weekly and monthly statistics</td></tr>
+<tr><th scope="row">iPhone and iPad reminders</th><td>Basic reminders with preferred hours</td><td>Adaptive reminders, intensity controls and Water Breaks</td></tr>
+<tr><th scope="row">Android reminders</th><td>Balanced, progress-aware reminders from 8 a.m. to 11 p.m.</td><td>Custom active hours, Gentle and Frequent modes, and Water Breaks</td></tr></tbody></table>
+    </section>
+    <section aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">Privacy and your records</h2>
+        <p>Chala keeps hydration entries on your device and requires no Chala account. Android’s system backup may include entries and stable settings. Purchases are handled by the App Store or Google Play. Read the privacy policy for details about data and backups.</p>
+        <p><a href="/privacy/chala/">Privacy policy</a></p>
+    </section>
+    <section aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Questions about Chala</h2>
+        <div class="landing-faq"><details><summary>Can I track water without Chala Plus?</summary><p>Yes. You can add entries, set a daily goal, use the initial reminder options and review seven days of history for free.</p></details>
+<details><summary>What is the difference between Quick Add and Quick Sip?</summary><p>Quick Add logs a familiar serving. Quick Sip is a smaller entry option. You can also type an amount if neither fits what you drank.</p></details>
+<details><summary>Why do reminders look different on iPhone and Android?</summary><p>The apps have different free scheduling options. Both need notification permission, and your device settings affect delivery.</p></details>
+<details><summary>Does Chala choose my daily water goal?</summary><p>You choose what to track. The progress ring reflects your logged water and your chosen goal. It is a record of your entries.</p></details>
+<details><summary>Which app should I download?</summary><p>Use the App Store for iPhone and iPad, or Google Play for compatible Android devices. The store shows the requirements for your device.</p></details></div>
+    </section>
+    
+    <nav class="landing-languages" aria-label="Product page languages">
+        <ul><li><a href="/apps/chala-water-tracker/" lang="en" hreflang="en" aria-current="page">English</a></li>
+<li><a href="/de/apps/chala-water-tracker/" lang="de" hreflang="de">Deutsch</a></li>
+<li><a href="/ja/apps/chala-water-tracker/" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="/fr/apps/chala-water-tracker/" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="/ko/apps/chala-water-tracker/" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="/es/apps/chala-water-tracker/" lang="es" hreflang="es">Español</a></li>
+<li><a href="/it/apps/chala-water-tracker/" lang="it" hreflang="it">Italiano</a></li>
+<li><a href="/pt-br/apps/chala-water-tracker/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+<li><a href="/tr/apps/chala-water-tracker/" lang="tr" hreflang="tr">Türkçe</a></li>
+<li><a href="/hu/apps/chala-water-tracker/" lang="hu" hreflang="hu">Magyar</a></li></ul>
+    </nav>
 </main>
-
 </body>
 </html>

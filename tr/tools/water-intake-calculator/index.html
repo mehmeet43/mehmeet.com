@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; blob:; worker-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Sağlıklı yetişkinler için günlük toplam su alımı referans değerlerini öğrenin. EFSA ve ABD kaynaklarına dayanan ücretsiz hesaplayıcı.">
+  <title>Günlük Su İhtiyacı Hesaplama | Ücretsiz Su Hesaplayıcı</title>
+  <link rel="canonical" href="https://mehmeet.com/tr/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="en" href="https://mehmeet.com/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="de" href="https://mehmeet.com/de/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="ja" href="https://mehmeet.com/ja/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="fr" href="https://mehmeet.com/fr/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="ko" href="https://mehmeet.com/ko/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="es" href="https://mehmeet.com/es/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="it" href="https://mehmeet.com/it/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="pt-BR" href="https://mehmeet.com/pt-br/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="tr" href="https://mehmeet.com/tr/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="hu" href="https://mehmeet.com/hu/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="x-default" href="https://mehmeet.com/tools/water-intake-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Günlük Su İhtiyacı Hesaplama | Ücretsiz Su Hesaplayıcı">
+  <meta property="og:description" content="Sağlıklı yetişkinler için günlük toplam su alımı referans değerlerini öğrenin. EFSA ve ABD kaynaklarına dayanan ücretsiz hesaplayıcı.">
+  <meta property="og:url" content="https://mehmeet.com/tr/tools/water-intake-calculator/">
+  <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+  <meta property="og:image" content="https://mehmeet.com/favicon/favicon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Mehmeet site icon">
+  <meta property="og:locale" content="tr_TR">
+  <link rel="stylesheet" href="/tools/water-intake-calculator/styles.css">
+  <link rel="icon" href="/favicon/favicon.ico">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Ana içeriğe geç</a>
+
+  <main id="main" class="shell" tabindex="-1">
+    <nav class="tool-nav" aria-label="Web sitesi" data-i18n-aria-label="navAria">
+      <a href="/tr/" data-i18n="navHome">Ana sayfa</a>
+      <a href="/tr/tools/" data-i18n="navTools">Araçlar</a>
+    </nav>
+
+    <header class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-i18n="pageTitle">Günlük Su İhtiyacı Hesaplama</h1>
+      <p class="intro-text" data-i18n="intro">Günde ne kadar suya ihtiyaç duyduğunuzu merak mı ediyorsunuz? EFSA ve ABD Ulusal Akademilerinin yayımladığı günlük toplam su alımı referans değerlerini öğrenin. Ücretsizdir ve hesap oluşturmanız gerekmez.</p>
+    </header>
+
+    <section class="panel calculator-panel" aria-labelledby="form-heading">
+      <div class="panel-top">
+        <h2 id="form-heading" data-i18n="formHeading">Günlük su ihtiyacınızı öğrenin</h2>
+        <div class="locale-field">
+          <label for="locale-select" data-i18n="languageLabel">Dil</label>
+          <select id="locale-select" autocomplete="off">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="ja">日本語</option>
+            <option value="fr">Français</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="it">Italiano</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="tr">Türkçe</option>
+            <option value="hu">Magyar</option>
+          </select>
+        </div>
+      </div>
+      <p class="panel-intro" data-i18n="formIntro">Referans değerlerin sizin için geçerli olup olmadığını değerlendirmek için aşağıdaki bilgileri girin. Sonuçlar kişiye özel bir su tüketim hedefi değildir.</p>
+
+      <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+        <p data-i18n="errSummary">İşaretli alanları kontrol edip yeniden deneyin.</p>
+      </div>
+
+      <form id="calculator-form" novalidate autocomplete="off">
+        <fieldset class="field-group unit-group">
+          <legend data-i18n="unitLegend">Ölçü birimi</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="units" value="metric" checked>
+              <span data-i18n="unitMetric">Litre (L)</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="units" value="us">
+              <span data-i18n="unitUs">ABD ölçü birimleri (cup ve fl oz)</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-group">
+          <label for="age-input" data-i18n="ageLabel">Yaşınız</label>
+          <input id="age-input" name="age" type="text" inputmode="numeric" autocomplete="off" aria-describedby="age-hint age-error" required>
+          <p id="age-hint" class="hint" data-i18n="ageHint">Yaş bilgisi yalnızca 19 yaş ve üzeri yetişkinlere uygunluk kontrolü için kullanılır.</p>
+          <p id="age-error" class="field-error" hidden></p>
+        </div>
+
+        <fieldset id="sex-fieldset" class="field-group" aria-describedby="sex-hint sex-error">
+          <legend data-i18n="sexLegend">Cinsiyet</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="sex" value="male">
+              <span data-i18n="sexMale">Erkek</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="sex" value="female">
+              <span data-i18n="sexFemale">Kadın</span>
+            </label>
+          </div>
+          <p id="sex-hint" class="hint" data-i18n="sexHint">Yayımlanmış referans değerler yetişkin erkekler ve kadınlar için farklıdır.</p>
+          <p id="sex-error" class="field-error" hidden></p>
+        </fieldset>
+
+        <div class="field-grid" id="pregnancy-grid">
+          <div class="field-group" id="pregnancy-field" hidden>
+            <label for="pregnancy-select" data-i18n="pregnancyLabel">Gebelik veya emzirme</label>
+            <select id="pregnancy-select" name="pregnancy" aria-describedby="pregnancy-hint pregnancy-error" required disabled>
+              <option value="" data-i18n="chooseOption">Bir seçenek seçin</option>
+              <option value="none" data-i18n="pregnancyNone">Hayır</option>
+              <option value="pregnant" data-i18n="pregnancyPregnant">Hamileyim</option>
+              <option value="breastfeeding" data-i18n="pregnancyBreastfeeding">Emziriyorum</option>
+            </select>
+            <p id="pregnancy-hint" class="hint" data-i18n="pregnancyHint">Gebelik ve emzirme dönemlerinde su ihtiyacı farklılık gösterebilir.</p>
+            <p id="pregnancy-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field-group" id="fluid-field">
+            <label for="fluid-select" data-i18n="fluidLabel">Sıvı kısıtlamanız veya sıvı dengenizi etkileyen bir sağlık sorununuz var mı?</label>
+            <select id="fluid-select" name="fluidRestriction" aria-describedby="fluid-hint fluid-error" required>
+              <option value="" data-i18n="chooseOption">Bir seçenek seçin</option>
+              <option value="no" data-i18n="fluidNo">Hayır</option>
+              <option value="yes" data-i18n="fluidYes">Evet</option>
+            </select>
+            <p id="fluid-hint" class="hint" data-i18n="fluidHint">Böbrek, kalp veya karaciğer hastalıkları ya da doktorunuzun sıvı tüketimini kısıtlama önerisi gibi.</p>
+            <p id="fluid-error" class="field-error" hidden></p>
+          </div>
+        </div>
+
+        <p class="required-note" data-i18n="requiredNote">Tüm alanlar zorunludur.</p>
+
+        <div class="form-actions">
+          <button type="submit" class="button button-primary" data-i18n="submit">Referans değerleri göster</button>
+          <button type="button" id="clear-button" class="button button-secondary" data-i18n="clear">Temizle</button>
+        </div>
+        <p class="privacy-note" data-i18n="privacyNote">Hesaplama tarayıcınızda yapılır. Araç, girdiğiniz bilgileri kaydetmez veya sunucuya göndermez.</p>
+      </form>
+    </section>
+
+    <section id="result-section" class="panel result-panel" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading" tabindex="-1" data-i18n="resultHeading">Günlük toplam su alımı</h2>
+      <p id="result-lead" class="result-lead"></p>
+      <div id="result-cards" class="result-grid"></div>
+      <p class="callout" data-i18n="resultTotalNote">Bu miktarlar yalnızca içmeniz gereken sade suyu değil, diğer içeceklerden ve yiyeceklerden aldığınız suyu da kapsar.</p>
+      <p class="fine-print" data-i18n="resultNotPrescription">Bu değerler kişiye özel tüketim hedefleri değildir. Su ihtiyacı fiziksel aktiviteye, iklime, vücut yapısına, beslenmeye ve sağlık durumuna göre değişebilir. Doktorunuzun önerileri önceliklidir.</p>
+    </section>
+
+    <section id="message-section" class="panel message-panel" aria-labelledby="message-heading" hidden>
+      <h2 id="message-heading" tabindex="-1" data-i18n="unsupportedHeading">Bu hesaplayıcının kapsamı dışında</h2>
+      <p id="message-text"></p>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading" data-i18n="guideHeading">Bu su alımı referans değerleri hakkında</h2>
+      <div class="guide-copy">
+        <h3 data-i18n="h2Total">Toplam su alımı ile içme suyu arasındaki fark nedir?</h3>
+        <p data-i18n="pTotal">EFSA ve ABD National Academies değerleri toplam su içindir: sade su, diğer tüm içecekler ve yiyeceklerdeki nem. İçme suyu bu toplamın yalnızca bir parçasıdır. İki kaynak da yalnızca sade su için evrensel bir hedef belirlemez.</p>
+
+        <h3 data-i18n="h2Who">Referans değerler kimler için geçerlidir?</h3>
+        <p data-i18n="pWho">Bu hesaplayıcı 19 yaş ve üzeri sağlıklı yetişkinleri destekler. EFSA değerleri ılıman çevre sıcaklığı ve orta düzeyde fiziksel aktiviteyi (PAL 1,6) varsayar. ABD değerleri, ulusal anket verilerindeki medyan toplam su alımına dayanan Yeterli Alım değerleridir. Hesaplayıcı çocukları, hamile veya emziren kişileri, böbrek, kalp veya karaciğer hastalığı olanları, sıvı kısıtlaması tavsiye edilenleri, dayanıklılık sporcularını ve aşırı sıcağa maruz kalanları kapsamaz. İhtiyacınız farklı olabilecekse bir sağlık uzmanına veya diyetisyene danışın.</p>
+
+        <h3 data-i18n="h2Why">Neden iki farklı değer var?</h3>
+        <p data-i18n="pWhy">EFSA erkekler için 2,5 L/gün, kadınlar için 2,0 L/gün yeterli alım belirler. ABD National Academies erkekler için 3,7 L/gün, kadınlar için 2,7 L/gün belirler. Kurumlar kanıtları farklı biçimde değerlendirmiş ve farklı referans toplulukları kullanmıştır; bu nedenle değerler farklıdır. İkisini birlikte göstermek tek bir sayının kişisel reçete gibi sunulmasını önler.</p>
+
+        <h3 data-i18n="h2NoWeight">Neden vücut ağırlığı kullanılmıyor?</h3>
+        <p data-i18n="pNoWeight">EFSA ve ABD Ulusal Akademilerinin referans değerleri vücut ağırlığına dayalı formüller değildir. Bu nedenle araç, kilonuzu kullanarak kişisel bir su ihtiyacı hesaplamaz.</p>
+
+        <h3 data-i18n="h2Sources">Birincil kaynaklar</h3>
+        <ul class="source-list">
+          <li lang="en">
+            <span data-i18n="sourceEfsa">EFSA Panel on Dietetic Products, Nutrition, and Allergies (NDA). Scientific Opinion on Dietary Reference Values for water. EFSA Journal 2010;8(3):1459. Adopted 4 December 2009; published 25 March 2010. doi:10.2903/j.efsa.2010.1459.</span>
+            <a href="https://www.efsa.europa.eu/en/efsajournal/pub/1459" target="_blank" rel="noopener noreferrer" data-i18n="linkEfsa">EFSA görüşünü okuyun</a>
+          </li>
+          <li lang="en">
+            <span data-i18n="sourceNam">Institute of Medicine (US) Panel on Dietary Reference Intakes for Electrolytes and Water. Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate. Washington, DC: The National Academies Press; 2005. doi:10.17226/10925. See Chapter 4, Water.</span>
+            <a href="https://nap.nationalacademies.org/catalog/10925/dietary-reference-intakes-for-water-potassium-sodium-chloride-and-sulfate" target="_blank" rel="noopener noreferrer" data-i18n="linkNam">National Academies rapor sayfasını ziyaret edin</a>
+            <a href="https://nap.nationalacademies.org/read/10925/chapter/6" target="_blank" rel="noopener noreferrer" data-i18n="linkNamChapter">Water bölümünü çevrimiçi okuyun</a>
+          </li>
+          <li lang="en">
+            <span data-i18n="sourceCdc">Centers for Disease Control and Prevention. About Water and Healthier Drinks. Page updated 10 December 2026; accessed 29 December 2026.</span>
+            <a href="https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html" target="_blank" rel="noopener noreferrer" data-i18n="linkCdc">CDC sayfasını okuyun</a>
+          </li>
+        </ul>
+        <p class="fine-print" data-i18n="sourceNote">Kaynak değerleri ve sayfalar 29 Aralık 2026 tarihinde kontrol edilmiştir. Dış bağlantılar yayıncıların sayfalarını açar.</p>
+
+        <h3 data-i18n="h2Faq">Sıkça sorulan sorular</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="q1">Bu, ne kadar sade su içmem gerektiğini söyler mi?</summary>
+            <p data-i18n="a1">Hayır. Toplam su referans değerlerini gösterir. Sade su, diğer içecekler ve yiyeceklerle birlikte bileşenlerden biridir. Susuzluk, idrar rengi, hava durumu, aktivite ve tıbbi tavsiyeler de önemlidir.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">Her gün 8 bardak su içmeli miyim?</summary>
+            <p data-i18n="a2">Herkes için geçerli tek bir bardak sayısı yoktur. Burada gösterilen referans değerler yiyeceklerden ve tüm içeceklerden alınan suyu kapsar. Bunları doğrudan içilmesi gereken sade su miktarı olarak yorumlamayın.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">Hamileysem, emziriyorsam veya hastaysam kullanabilir miyim?</summary>
+            <p data-i18n="a3">Gebelik, emzirme ve sıvı dengesini etkileyen sağlık sorunları bu aracın kapsamı dışındadır. Hastalık, yoğun egzersiz veya aşırı sıcak gibi durumlarda genel referans değerler ihtiyaçlarınızı yansıtmayabilir. Gerektiğinde bir sağlık uzmanına danışın.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">Bu bir su takip uygulaması veya tıbbi tavsiye mi?</summary>
+            <p data-i18n="a4">Hayır. Sağlıklı yetişkinler için eğitim amaçlı bir referans tahmin aracıdır. Dehidrasyonu teşhis etmez, içecekleri kaydetmez veya tıbbi tavsiyenin yerini almaz. İçeceklerinizi kaydetmek ve hatırlatıcı ayarlamak isterseniz Chala Water Tracker’a göz atabilirsiniz.</p>
+          </details>
+        </div>
+
+        <div class="chala-callout">
+          <h3 data-i18n="chalaHeading">Su tüketiminizi takip edin</h3>
+          <p><span data-i18n="chalaText">Günlük su tüketiminizi kaydetmek, hatırlatıcılar ayarlamak ve düzenli su içme alışkanlığı kazanmak için Chala Water Tracker'a göz atın:</span> <a href="/tr/apps/chala-water-tracker/" data-i18n="chalaLink">Chala Water Tracker</a></p>
+        </div>
+
+        <section class="tool-related-articles" aria-labelledby="tool-related-articles-heading"><h2 id="tool-related-articles-heading">İlgili makaleler</h2><ul><li><a href="/tr/guides/gunde-ne-kadar-su-icilmeli/">Günde ne kadar su içilmeli? Günlük su ihtiyacı nasıl yorumlanır?</a></li></ul></section>
+      </div>
+
+      <details class="disclosure">
+        <summary data-i18n="privacyHeading">Gizlilik ve teknik sınırlamalar</summary>
+        <div class="info-grid">
+          <div class="info-block">
+            <p data-i18n="privacyP1">Hesaplama tamamen tarayıcınızda yapılır. Hesaplayıcı yaşınızı, cinsiyetinizi, yanıtlarınızı veya sonuçlarınızı kaydetmez ve sunucuya göndermez.</p>
+          </div>
+          <div class="info-block">
+            <p data-i18n="privacyP2">Sayfa, ağ bağlantılarını engelleyen katı bir Content Security Policy uygular. Referans değerler sabit sayılardır, sunucudan alınmaz. Bu eğitim amaçlı bir araçtır, tıbbi cihaz değildir.</p>
+          </div>
+          <div class="info-block">
+            <p data-i18n="privacyP3">Tarayıcı uzantıları ve cihaz düzeyindeki özellikler bu sayfanın denetimi dışındadır.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span data-i18n="footerTagline">Günlük Su İhtiyacı Hesaplama</span>
+      <nav class="tool-nav" aria-label="Alt bilgi" data-i18n-aria-label="footerNavAria">
+        <a href="/privacy/" data-i18n="footerPrivacy">Gizlilik</a>
+        <a href="/support/" data-i18n="footerSupport">Destek</a>
+      </nav>
+    </div>
+  </footer>
+
+  <p id="live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <noscript><p class="shell error-text" data-i18n="noscript">Tarayıcınızda referans tahmini hesaplamak için JavaScript gerekir.</p></noscript>
+  <script data-cfasync="false" type="module" src="/tools/water-intake-calculator/app.js"></script>
+</body>
+</html>

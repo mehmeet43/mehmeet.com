@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; blob:; worker-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Stima l’apporto totale giornaliero di acqua negli adulti sani con i valori di riferimento di EFSA e National Academies statunitensi. Privato, solo nel browser, senza tracciamento.">
+  <title>Calcolo del fabbisogno giornaliero di acqua – strumento gratuito</title>
+  <link rel="canonical" href="https://mehmeet.com/it/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="en" href="https://mehmeet.com/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="de" href="https://mehmeet.com/de/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="ja" href="https://mehmeet.com/ja/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="fr" href="https://mehmeet.com/fr/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="ko" href="https://mehmeet.com/ko/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="es" href="https://mehmeet.com/es/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="it" href="https://mehmeet.com/it/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="pt-BR" href="https://mehmeet.com/pt-br/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="tr" href="https://mehmeet.com/tr/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="hu" href="https://mehmeet.com/hu/tools/water-intake-calculator/">
+    <link rel="alternate" hreflang="x-default" href="https://mehmeet.com/tools/water-intake-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calcolo del fabbisogno giornaliero di acqua – strumento gratuito">
+  <meta property="og:description" content="Stima l’apporto totale giornaliero di acqua negli adulti sani con i valori di riferimento di EFSA e National Academies statunitensi. Privato, solo nel browser, senza tracciamento.">
+  <meta property="og:url" content="https://mehmeet.com/it/tools/water-intake-calculator/">
+  <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+  <meta property="og:image" content="https://mehmeet.com/favicon/favicon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Mehmeet site icon">
+  <meta property="og:locale" content="it_IT">
+  <link rel="stylesheet" href="/tools/water-intake-calculator/styles.css">
+  <link rel="icon" href="/favicon/favicon.ico">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Vai al contenuto principale</a>
+
+  <main id="main" class="shell" tabindex="-1">
+    <nav class="tool-nav" aria-label="Sito web" data-i18n-aria-label="navAria">
+      <a href="/it/" data-i18n="navHome">Home</a>
+      <a href="/it/tools/" data-i18n="navTools">Strumenti</a>
+    </nav>
+
+    <header class="intro" aria-labelledby="page-title">
+      <h1 id="page-title" data-i18n="pageTitle">Calcolo del fabbisogno di acqua</h1>
+      <p class="intro-text" data-i18n="intro">Stima l’apporto totale giornaliero di acqua negli adulti sani usando i valori di riferimento pubblicati da EFSA e National Academies statunitensi. Nessun account, nessun tracciamento e nulla di ciò che inserisci lascia il browser.</p>
+    </header>
+
+    <section class="panel calculator-panel" aria-labelledby="form-heading">
+      <div class="panel-top">
+        <h2 id="form-heading" data-i18n="formHeading">Valori di riferimento giornalieri</h2>
+        <div class="locale-field">
+          <label for="locale-select" data-i18n="languageLabel">Lingua</label>
+          <select id="locale-select" autocomplete="off">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="ja">日本語</option>
+            <option value="fr">Français</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="it">Italiano</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="tr">Türkçe</option>
+            <option value="hu">Magyar</option>
+          </select>
+        </div>
+      </div>
+      <p class="panel-intro" data-i18n="formIntro">Inserisci alcuni dati per consentire al calcolatore di verificare se si applicano i valori di riferimento per adulti. Non calcola una prescrizione personale.</p>
+
+      <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+        <p data-i18n="errSummary">Controlla i campi evidenziati e riprova.</p>
+      </div>
+
+      <form id="calculator-form" novalidate autocomplete="off">
+        <fieldset class="field-group unit-group">
+          <legend data-i18n="unitLegend">Unità</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="units" value="metric" checked>
+              <span data-i18n="unitMetric">Metrico (litri)</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="units" value="us">
+              <span data-i18n="unitUs">Statunitense (tazze e fl oz)</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-group">
+          <label for="age-input" data-i18n="ageLabel">Età (anni)</label>
+          <input id="age-input" name="age" type="text" inputmode="numeric" autocomplete="off" aria-describedby="age-hint age-error" required>
+          <p id="age-hint" class="hint" data-i18n="ageHint">Questa stima riguarda gli adulti di 19 anni o più.</p>
+          <p id="age-error" class="field-error" hidden></p>
+        </div>
+
+        <fieldset id="sex-fieldset" class="field-group" aria-describedby="sex-hint sex-error">
+          <legend data-i18n="sexLegend">Sesso usato nei valori di riferimento</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="sex" value="male">
+              <span data-i18n="sexMale">Uomo</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="sex" value="female">
+              <span data-i18n="sexFemale">Donna</span>
+            </label>
+          </div>
+          <p id="sex-hint" class="hint" data-i18n="sexHint">EFSA e National Academies statunitensi pubblicano valori distinti di assunzione adeguata solo per uomini e donne adulti.</p>
+          <p id="sex-error" class="field-error" hidden></p>
+        </fieldset>
+
+        <div class="field-grid" id="pregnancy-grid">
+          <div class="field-group" id="pregnancy-field" hidden>
+            <label for="pregnancy-select" data-i18n="pregnancyLabel">Gravidanza o allattamento</label>
+            <select id="pregnancy-select" name="pregnancy" aria-describedby="pregnancy-hint pregnancy-error" required disabled>
+              <option value="" data-i18n="chooseOption">Scegli un’opzione</option>
+              <option value="none" data-i18n="pregnancyNone">Non in gravidanza né in allattamento</option>
+              <option value="pregnant" data-i18n="pregnancyPregnant">In gravidanza</option>
+              <option value="breastfeeding" data-i18n="pregnancyBreastfeeding">In allattamento</option>
+            </select>
+            <p id="pregnancy-hint" class="hint" data-i18n="pregnancyHint">Gravidanza e allattamento richiedono indicazioni individualizzate e non rientrano nell’ambito di questo calcolatore.</p>
+            <p id="pregnancy-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field-group" id="fluid-field">
+            <label for="fluid-select" data-i18n="fluidLabel">Restrizione di liquidi o condizione che influisce sull’equilibrio idrico</label>
+            <select id="fluid-select" name="fluidRestriction" aria-describedby="fluid-hint fluid-error" required>
+              <option value="" data-i18n="chooseOption">Scegli un’opzione</option>
+              <option value="no" data-i18n="fluidNo">No</option>
+              <option value="yes" data-i18n="fluidYes">Sì</option>
+            </select>
+            <p id="fluid-hint" class="hint" data-i18n="fluidHint">Include malattie renali, cardiache o epatiche e qualsiasi indicazione clinica di limitare i liquidi.</p>
+            <p id="fluid-error" class="field-error" hidden></p>
+          </div>
+        </div>
+
+        <p class="required-note" data-i18n="requiredNote">Tutti i campi sono obbligatori.</p>
+
+        <div class="form-actions">
+          <button type="submit" class="button button-primary" data-i18n="submit">Mostra i valori di riferimento</button>
+          <button type="button" id="clear-button" class="button button-secondary" data-i18n="clear">Cancella</button>
+        </div>
+        <p class="privacy-note" data-i18n="privacyNote">Calcolo eseguito su questo dispositivo. Nulla di ciò che inserisci viene salvato o inviato.</p>
+      </form>
+    </section>
+
+    <section id="result-section" class="panel result-panel" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading" tabindex="-1" data-i18n="resultHeading">Apporto totale giornaliero di acqua</h2>
+      <p id="result-lead" class="result-lead"></p>
+      <div id="result-cards" class="result-grid"></div>
+      <p class="callout" data-i18n="resultTotalNote">L’acqua totale comprende l’acqua da bere, tutte le altre bevande e l’acqua contenuta negli alimenti. Non è un obiettivo per la sola acqua da bere.</p>
+      <p class="fine-print" data-i18n="resultNotPrescription">Sono valori di riferimento per la popolazione, non una prescrizione personalizzata. Il fabbisogno varia con corporatura, attività, clima, dieta e salute. Se un professionista sanitario ti ha indicato un obiettivo di liquidi, segui quella indicazione.</p>
+    </section>
+
+    <section id="message-section" class="panel message-panel" aria-labelledby="message-heading" hidden>
+      <h2 id="message-heading" tabindex="-1" data-i18n="unsupportedHeading">Non coperto da questo calcolatore</h2>
+      <p id="message-text"></p>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading" data-i18n="guideHeading">Informazioni su questi valori di riferimento per l’apporto di acqua</h2>
+      <div class="guide-copy">
+        <h3 data-i18n="h2Total">L’acqua totale non è uguale all’acqua da bere</h3>
+        <p data-i18n="pTotal">I valori di EFSA e National Academies statunitensi si riferiscono all’acqua totale: acqua semplice, tutte le altre bevande e umidità degli alimenti. L’acqua da bere è solo una parte. Nessuna delle due fonti fissa un obiettivo universale per la sola acqua da bere.</p>
+
+        <h3 data-i18n="h2Who">A chi si applicano i valori di riferimento</h3>
+        <p data-i18n="pWho">Questo calcolatore è destinato agli adulti sani di 19 anni o più. I valori EFSA presuppongono una temperatura ambientale moderata e un livello di attività fisica moderato (PAL 1,6). I valori statunitensi sono assunzioni adeguate basate sulla mediana dell’apporto totale di acqua rilevata nelle indagini nazionali. Il calcolatore non copre bambini, persone in gravidanza o allattamento, persone con malattie renali, cardiache o epatiche, chi ha ricevuto indicazione di limitare i liquidi, atleti di resistenza o persone esposte a caldo estremo. Rivolgiti a un professionista sanitario o a un dietista se le tue esigenze possono essere diverse.</p>
+
+        <h3 data-i18n="h2Why">Perché esistono due valori diversi?</h3>
+        <p data-i18n="pWhy">EFSA fissa un’assunzione adeguata di 2,5 L/giorno per gli uomini e 2,0 L/giorno per le donne. Le National Academies statunitensi fissano 3,7 L/giorno per gli uomini e 2,7 L/giorno per le donne. Gli organismi hanno esaminato le prove in modo diverso e usato popolazioni di riferimento diverse, per questo i valori differiscono. Mostrarli entrambi evita di presentare un solo numero come prescrizione personale.</p>
+
+        <h3 data-i18n="h2NoWeight">Perché non si usa il peso corporeo?</h3>
+        <p data-i18n="pNoWeight">Alcune formule diffuse moltiplicano il peso corporeo per una quantità fissa di millilitri, ma i valori di riferimento di EFSA e National Academies statunitensi non sono formule basate sul peso. Per questo il calcolatore non inventa un risultato basato sul peso. Anche la regola spesso citata degli «8 bicchieri al giorno» non è un valore di riferimento di queste fonti.</p>
+
+        <h3 data-i18n="h2Sources">Fonti primarie</h3>
+        <ul class="source-list">
+          <li lang="en">
+            <span data-i18n="sourceEfsa">EFSA Panel on Dietetic Products, Nutrition, and Allergies (NDA). Scientific Opinion on Dietary Reference Values for water. EFSA Journal 2010;8(3):1459. Adopted 4 December 2009; published 25 March 2010. doi:10.2903/j.efsa.2010.1459.</span>
+            <a href="https://www.efsa.europa.eu/en/efsajournal/pub/1459" target="_blank" rel="noopener noreferrer" data-i18n="linkEfsa">Leggi il parere EFSA</a>
+          </li>
+          <li lang="en">
+            <span data-i18n="sourceNam">Institute of Medicine (US) Panel on Dietary Reference Intakes for Electrolytes and Water. Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate. Washington, DC: The National Academies Press; 2005. doi:10.17226/10925. See Chapter 4, Water.</span>
+            <a href="https://nap.nationalacademies.org/catalog/10925/dietary-reference-intakes-for-water-potassium-sodium-chloride-and-sulfate" target="_blank" rel="noopener noreferrer" data-i18n="linkNam">Visita la pagina del rapporto delle National Academies</a>
+            <a href="https://nap.nationalacademies.org/read/10925/chapter/6" target="_blank" rel="noopener noreferrer" data-i18n="linkNamChapter">Leggi il capitolo sull’acqua online</a>
+          </li>
+          <li lang="en">
+            <span data-i18n="sourceCdc">Centers for Disease Control and Prevention. About Water and Healthier Drinks. Page updated 10 December 2026; accessed 29 December 2026.</span>
+            <a href="https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html" target="_blank" rel="noopener noreferrer" data-i18n="linkCdc">Leggi la pagina dei CDC</a>
+          </li>
+        </ul>
+        <p class="fine-print" data-i18n="sourceNote">Valori e pagine di origine sono stati verificati il 29 dicembre 2026. I link esterni aprono le pagine degli editori.</p>
+
+        <h3 data-i18n="h2Faq">Domande e risposte</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="q1">Mi dice quanta acqua semplice bere?</summary>
+            <p data-i18n="a1">No. Mostra valori di riferimento per l’acqua totale. L’acqua semplice è una componente, insieme ad altre bevande e alimenti. Contano anche sete, colore delle urine, meteo, attività e indicazioni mediche.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">Devo bere 8 bicchieri d’acqua al giorno?</summary>
+            <p data-i18n="a2">Bere otto bicchieri d’acqua al giorno non è una raccomandazione universale. I valori mostrati qui comprendono anche l’acqua contenuta nelle altre bevande e negli alimenti.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">Posso usarlo se sono in gravidanza, allattamento o malato?</summary>
+            <p data-i18n="a3">Il calcolatore non è adatto durante la gravidanza, l’allattamento o in presenza di patologie che alterano l’equilibrio idrico. Chiedi un parere medico per indicazioni individuali.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">È un diario dell’idratazione o un consiglio medico?</summary>
+            <p data-i18n="a4">No. È uno stimatore educativo di riferimento per adulti sani. Non diagnostica la disidratazione, non registra bevande e non sostituisce il consiglio medico. Se vuoi registrare le bevande e impostare promemoria, puoi scoprire Chala Water Tracker.</p>
+          </details>
+        </div>
+
+        <div class="chala-callout">
+          <h3 data-i18n="chalaHeading">Tieni traccia del tuo consumo di acqua</h3>
+          <p><span data-i18n="chalaText">Con Chala Water Tracker puoi registrare le bevande e impostare promemoria:</span> <a href="/it/apps/chala-water-tracker/" data-i18n="chalaLink">Chala Water Tracker</a></p>
+        </div>
+
+        <section class="tool-related-articles" aria-labelledby="tool-related-articles-heading"><h2 id="tool-related-articles-heading">Articoli correlati</h2><ul><li><a href="/it/guides/quanta-acqua-bere-al-giorno/">Quanta acqua bere al giorno e che cosa conta nell&#x27;apporto idrico</a></li></ul></section>
+      </div>
+
+      <details class="disclosure">
+        <summary data-i18n="privacyHeading">Privacy e limiti tecnici</summary>
+        <div class="info-grid">
+          <div class="info-block">
+            <p data-i18n="privacyP1">Il calcolo avviene direttamente nel browser. Il calcolatore non salva né trasmette le risposte o i risultati.</p>
+          </div>
+          <div class="info-block">
+            <p data-i18n="privacyP2">La pagina applica una rigorosa Content Security Policy che blocca le connessioni di rete. I valori di riferimento sono costanti fisse, non scaricati da un server. È uno strumento educativo, non un dispositivo medico.</p>
+          </div>
+          <div class="info-block">
+            <p data-i18n="privacyP3">Estensioni del browser e funzioni del dispositivo esulano dal controllo di questa pagina.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span data-i18n="footerTagline">Calcolo del fabbisogno di acqua</span>
+      <nav class="tool-nav" aria-label="Piè di pagina" data-i18n-aria-label="footerNavAria">
+        <a href="/privacy/" data-i18n="footerPrivacy">Privacy</a>
+        <a href="/support/" data-i18n="footerSupport">Assistenza</a>
+      </nav>
+    </div>
+  </footer>
+
+  <p id="live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <noscript><p class="shell error-text" data-i18n="noscript">JavaScript è necessario per calcolare una stima di riferimento nel browser.</p></noscript>
+  <script data-cfasync="false" type="module" src="/tools/water-intake-calculator/app.js"></script>
+</body>
+</html>
