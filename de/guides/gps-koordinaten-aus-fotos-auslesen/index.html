@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GPS-Koordinaten aus Fotos auslesen – EXIF prüfen | Mehmet Ş. Taşkesen</title>
+
+    <meta
+        name="description"
+        content="GPS-Koordinaten aus Fotos auslesen: Prüfe EXIF-Daten online, interpretiere Standortangaben und untersuche weitere Metadaten mit ExifTool."
+    >
+
+    <link rel="canonical" href="https://mehmeet.com/de/guides/gps-koordinaten-aus-fotos-auslesen/">
+
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Mehmet Ş. Taşkesen">
+    <meta property="og:title" content="GPS-Koordinaten aus Fotos auslesen – EXIF prüfen">
+    <meta property="og:description" content="GPS-Koordinaten aus Fotos auslesen: Prüfe EXIF-Daten online, interpretiere Standortangaben und untersuche weitere Metadaten mit ExifTool.">
+    <meta property="og:url" content="https://mehmeet.com/de/guides/gps-koordinaten-aus-fotos-auslesen/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="GPS-Koordinaten aus Fotos auslesen – EXIF prüfen">
+    <meta name="twitter:description" content="GPS-Koordinaten aus Fotos auslesen: Prüfe EXIF-Daten online, interpretiere Standortangaben und untersuche weitere Metadaten mit ExifTool.">
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/guides/article.css">
+    <link rel="stylesheet" href="/guides/product-promo.css">
+    <link rel="stylesheet" href="/support-invite.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png">
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "GPS-Koordinaten aus Fotos auslesen – EXIF prüfen",
+      "description": "GPS-Koordinaten aus Fotos auslesen: Prüfe EXIF-Daten online, interpretiere Standortangaben und untersuche weitere Metadaten mit ExifTool.",
+      "author": {
+        "@type": "Person",
+        "name": "Mehmet Ş. Taşkesen"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mehmet Ş. Taşkesen",
+        "url": "https://mehmeet.com/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mehmeet.com/de/guides/gps-koordinaten-aus-fotos-auslesen/"
+      },
+      "datePublished": "2026-12-31"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://mehmeet.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ratgeber und Artikel",
+          "item": "https://mehmeet.com/de/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GPS-Koordinaten aus Fotos auslesen – EXIF prüfen",
+          "item": "https://mehmeet.com/de/guides/gps-koordinaten-aus-fotos-auslesen/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+
+<body class="editorial-page">
+
+<main class="container legal-page article-page">
+
+    <header class="legal-header">
+
+        <a href="/de/" class="back-link">← Startseite</a>
+
+        <a href="/de/guides/" class="back-link">← Ratgeber und Artikel</a>
+
+
+        <span class="article-category">Digitaler Datenschutz</span>
+
+        <h1>GPS-Koordinaten aus Fotos auslesen – EXIF prüfen</h1>
+
+        <p class="article-subtitle">GPS-Koordinaten und Standortangaben in JPEG-Dateien lesen, EXIF und XMP prüfen.</p>
+
+        <p class="article-byline">Mehmet Ş. Taşkesen · <time datetime="2026-12-31">2026-12-31</time> · Lesezeit: 3 Min.</p>
+    </header>
+
+    <nav class="article-toc" aria-label="Inhaltsverzeichnis"><h2>Auf dieser Seite</h2><ul><li class="toc-level-2"><a href="#gps-koordinaten-eines-fotos-online-anzeigen">GPS-Koordinaten eines Fotos online anzeigen</a></li><li class="toc-level-2"><a href="#was-bedeuten-die-gps-koordinaten-in-den-exif-daten">Was bedeuten die GPS-Koordinaten in den EXIF-Daten?</a></li><li class="toc-level-2"><a href="#gps-daten-mit-exiftool-auslesen">GPS-Daten mit ExifTool auslesen</a></li><li class="toc-level-2"><a href="#was-tun-wenn-keine-gps-daten-angezeigt-werden">Was tun, wenn keine GPS-Daten angezeigt werden?</a></li><li class="toc-level-2"><a href="#zeigen-gps-daten-den-tats-chlichen-aufnahmeort">Zeigen GPS-Daten den tatsächlichen Aufnahmeort?</a></li></ul></nav>
+
+
+    <section class="article-content">
+
+        <article>
+
+            <p>Ob ein Foto GPS-Koordinaten enthält, lässt sich anhand seiner Metadaten prüfen. Bei JPEG-Dateien sind solche Angaben häufig im EXIF-GPS-Bereich gespeichert. Sie können aber auch in anderen Metadatenbereichen wie XMP vorkommen.</p>
+<p>Wenn du wissen möchtest, welche Standortinformationen ein Foto beim Teilen preisgibt, solltest du genau die Datei untersuchen, die du weitergeben möchtest.</p>
+<h2 id="gps-koordinaten-eines-fotos-online-anzeigen">GPS-Koordinaten eines Fotos online anzeigen</h2>
+<p>Mit dem kostenlosen <a href="https://mehmeet.com/tools/exif-viewer/">EXIF Viewer</a> kannst du unterstützte EXIF- und GPS-Daten einer JPEG-Datei direkt im Browser prüfen.</p>
+<ol>
+<li>Öffne den EXIF Viewer.
+</li>
+<li>Wähle das gewünschte JPEG-Foto aus.
+</li>
+<li>Prüfe, ob GPS-Koordinaten angezeigt werden.
+</li>
+</ol>
+<p>Die Verarbeitung erfolgt lokal im Browser. Das Foto wird nicht auf einen Server hochgeladen.</p>
+<p>Das Werkzeug untersucht jedoch keine XMP-Metadaten. Wenn keine GPS-Koordinaten angezeigt werden, bedeutet das deshalb nicht automatisch, dass die Datei keinerlei Standortinformationen enthält.</p>
+<h2 id="was-bedeuten-die-gps-koordinaten-in-den-exif-daten">Was bedeuten die GPS-Koordinaten in den EXIF-Daten?</h2>
+<p>Für die geografische Position sind vor allem vier EXIF-Felder relevant:</p>
+<ul>
+<li><code>GPSLatitude</code>: geografische Breite
+</li>
+<li><code>GPSLatitudeRef</code>: nördliche oder südliche Breite
+</li>
+<li><code>GPSLongitude</code>: geografische Länge
+</li>
+<li><code>GPSLongitudeRef</code>: östliche oder westliche Länge
+</li>
+</ul>
+<p>Koordinaten können in Grad, Minuten und Sekunden oder als Dezimalzahlen dargestellt werden.</p>
+<p>Ein Beispiel:</p>
+<ul>
+<li>52°31′ Nord entspricht ungefähr 52,5167.
+</li>
+<li>13°24′ Ost entspricht 13,4000.
+</li>
+</ul>
+<p>Diese beiden Dezimalwerte lassen sich in einen Kartendienst eingeben. Südliche Breiten und westliche Längen werden bei vorzeichenbehafteten Dezimalwerten negativ angegeben.</p>
+<h2 id="gps-daten-mit-exiftool-auslesen">GPS-Daten mit ExifTool auslesen</h2>
+<p>Für eine genauere Untersuchung kannst du ExifTool unter Windows, macOS oder Linux verwenden. Folge zunächst der <a href="https://exiftool.org/install.html">Installationsanleitung</a>.</p>
+<p>Mit diesem Befehl liest du die EXIF-GPS-Daten eines Fotos aus:</p>
+<pre><code language="text">exiftool -a -G1 -s -GPS:all foto.jpg</code></pre>
+<p>Ersetze <code>foto.jpg</code> durch den Pfad deiner Datei. Enthält der Pfad Leerzeichen, setze ihn in Anführungszeichen.</p>
+<p>Der Befehl liest die Metadaten, ohne das Foto zu verändern.</p>
+<p>Weitere Informationen zu den einzelnen GPS-Feldern findest du in der <a href="https://exiftool.org/TagNames/GPS.html">ExifTool-GPS-Dokumentation</a>.</p>
+<h2 id="was-tun-wenn-keine-gps-daten-angezeigt-werden">Was tun, wenn keine GPS-Daten angezeigt werden?</h2>
+<p>Ein Foto kann aus verschiedenen Gründen keine EXIF-GPS-Koordinaten enthalten:</p>
+<ul>
+<li>Die Kamera hatte keinen Zugriff auf Standortdaten.
+</li>
+<li>Beim Exportieren oder Teilen wurden Metadaten entfernt.
+</li>
+<li>Standortinformationen wurden in einem anderen Metadatenbereich gespeichert.
+</li>
+</ul>
+<p>Mit ExifTool kannst du eine umfassendere Prüfung durchführen:</p>
+<pre><code language="text">exiftool -a -G1 -s foto.jpg</code></pre>
+<p>Achte dabei auch auf GPS-Felder in XMP sowie auf Angaben zu Städten oder anderen Ortsnamen. EXIF- und XMP-Daten können voneinander abweichen.</p>
+<p>Die <a href="https://exiftool.org/TagNames/XMP.html">XMP-Dokumentation von ExifTool</a> erläutert die entsprechenden Felder.</p>
+<h2 id="zeigen-gps-daten-den-tats-chlichen-aufnahmeort">Zeigen GPS-Daten den tatsächlichen Aufnahmeort?</h2>
+<p>Nicht unbedingt. GPS-Metadaten geben einen in der Datei gespeicherten Standort an. Dieser kann nachträglich geändert oder entfernt worden sein.</p>
+<p>Auch ohne gespeicherte Koordinaten können sichtbare Straßenschilder, Gebäude oder Landschaften Hinweise auf einen Ort geben.</p>
+<p>Prüfe deshalb vor dem Teilen sowohl die Metadaten als auch den sichtbaren Bildinhalt. Fehlende GPS-Koordinaten allein sind keine Garantie dafür, dass ein Foto keine Standortinformationen preisgibt.</p>
+
+            <p class="article-disclaimer">Die Prüfung von Metadaten zeigt, was in einer Datei gespeichert ist; sie beweist nicht den Ursprung oder die Authentizität einer Aufnahme. GPS-Koordinaten können nachträglich geändert oder entfernt worden sein.</p>
+
+            <section class="support-invite" aria-labelledby="support-invite-heading"><div class="support-invite-inner"><svg class="support-invite-icon" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4h-1a4 4 0 0 1-4-4v-3a4 4 0 0 1 4-4h1a4 4 0 0 1 4 4z"/><path d="M21 15v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3"/><path d="M17 15a2 2 0 0 0-2 2h2a2 2 0 0 0-2-2z"/></svg><div class="support-invite-content"><h3 id="support-invite-heading">Unabhängige Entwicklung unterstützen</h3><p>Wenn Ihnen meine kostenlosen Tools oder Artikel nützlich sind, können Sie mir einen Kaffee ausgeben und mich dabei unterstützen, weiterzumachen.</p><p class="support-invite-optional">Unterstützung ist völlig freiwillig. Alle kostenlosen Ressourcen bleiben ohne Bezahlung verfügbar.</p></div><a class="support-invite-cta external" href="https://buy.stripe.com/14A14mbbU3NK70B8MceIw00" rel="noopener noreferrer">Einen Kaffee ausgeben</a></div></section>
+
+        </article>
+    </section>
+
+
+
+
+
+
+
+</main>
+
+<footer>
+    <span>© 2026 Mehmet Ş. Taşkesen</span>
+    <nav aria-label="Rechtliches">
+        <a href="/privacy/">Datenschutz</a>
+        <a href="/support/">Hilfe</a>
+    </nav>
+</footer>
+
+</body>
+</html>
