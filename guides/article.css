@@ -80,9 +80,22 @@
     width: 100%;
     height: auto;
 
-    max-height: 360px;
+    max-width: 100%;
+}
 
-    object-fit: cover;
+.article-hero .figure-attribution {
+    margin-top: 4px;
+
+    padding: 0 10px;
+
+    color: var(--tertiary);
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.article-hero .figure-attribution a {
+    text-decoration: underline;
 }
 
 .article-hero figcaption {
@@ -144,6 +157,8 @@
 
 /* Article content */
 .article-content {
+    width: 100%;
+    min-width: 0;
     margin: 0 0 30px;
 
     color: var(--text);
@@ -151,6 +166,57 @@
     font-size: 15px;
     line-height: 1.7;
     max-width: 680px;
+
+    overflow-wrap: break-word;
+}
+
+.article-content article {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Inline Markdown images and figures: never exceed the article column.
+   Bare Markdown images and figure images share one displayed width,
+   aspect-ratio, framing and alignment contract matching the hero. */
+.article-content img {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    box-sizing: border-box;
+
+    margin: 22px 0;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.article-content img:has(+ p > em:only-child) {
+    margin-bottom: 0;
+
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+}
+
+.article-content img + p:has(> em:only-child) {
+    margin: 0 0 22px;
+
+    padding: 8px 10px;
+
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+
+    color: var(--tertiary);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.article-content img + p > em:only-child {
+    font-style: normal;
 }
 
 .article-content h1,
@@ -285,26 +351,78 @@
 }
 
 .article-content figure {
-    margin: 16px 0;
+    max-width: 100%;
+    min-width: 0;
+    margin: 22px 0;
 }
 
 .article-content figure img {
     display: block;
 
+    width: 100%;
     max-width: 100%;
     height: auto;
 
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    box-sizing: border-box;
+
+    margin: 0;
 }
 
 .article-content figcaption {
-    margin-top: 6px;
+    margin-top: 8px;
+
+    padding: 0 10px;
 
     color: var(--tertiary);
 
     font-size: 12px;
     line-height: 1.5;
+}
+
+/* Source lists rendered from metadata (shared across all article pages) */
+.article-sources {
+    margin: 28px 0 0;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--line);
+
+    color: var(--secondary);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.article-sources h2 {
+    margin: 0 0 10px;
+
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.article-sources ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.article-sources li {
+    margin: 8px 0;
+}
+
+.article-sources a {
+    color: var(--link);
+
+    overflow-wrap: anywhere;
+}
+
+.article-source-meta {
+    display: inline-block;
+
+    margin-left: 4px;
+
+    color: var(--tertiary);
+
+    font-size: 12px;
 }
 
 .article-content hr {
@@ -386,10 +504,6 @@
         font-size: 15px;
     }
 
-    .article-hero img {
-        max-height: 240px;
-    }
-
     .article-toc {
         font-size: 12px;
     }
@@ -402,5 +516,9 @@
 
     .article-content table {
         font-size: 13px;
+    }
+
+    .article-sources {
+        font-size: 12px;
     }
 }
